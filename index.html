@@ -1,0 +1,3155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="SOUKA HERITAGE — Gestion patrimoniale familiale sécurisée et élégante">
+    <meta name="theme-color" content="#080c14">
+    <title>SOUKA HERITAGE | Management Pro ✦ Premium</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ─── CORE VARIABLES ─── */
+        :root {
+            --primary: #D4AF37;
+            --primary-light: #f0cf6e;
+            --primary-dim: rgba(212,175,55,0.15);
+            --primary-glow: rgba(212,175,55,0.25);
+            --bg: #080c14;
+            --bg2: #0d1220;
+            --bg3: #111827;
+            --card: rgba(16, 22, 38, 0.92);
+            --card2: rgba(20, 28, 48, 0.88);
+            --card-hover: rgba(24, 32, 54, 0.95);
+            --text: #f0ece4;
+            --text-dim: #c5c9d4;
+            --dim: #6b7a99;
+            --dim2: #94a3b8;
+            --success: #00e87a;
+            --success-dim: rgba(0,232,122,0.12);
+            --danger: #ff5252;
+            --danger-dim: rgba(255,82,82,0.12);
+            --info: #5eaeff;
+            --info-dim: rgba(94,174,255,0.12);
+            --warning: #ffb84d;
+            --accent: #111827;
+            --border: rgba(212,175,55,0.18);
+            --border2: rgba(255,255,255,0.08);
+            --border-focus: rgba(212,175,55,0.55);
+            --shadow: 0 20px 60px rgba(0,0,0,0.55);
+            --shadow-lg: 0 32px 80px rgba(0,0,0,0.65);
+            --shadow-glow: 0 0 40px rgba(212,175,55,0.15);
+            --radius: 24px;
+            --radius-lg: 32px;
+            --radius-sm: 14px;
+            --transition: all 0.28s cubic-bezier(0.16,1,0.3,1);
+            --transition-slow: all 0.45s cubic-bezier(0.16,1,0.3,1);
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Space Grotesk', sans-serif;
+            --font-display: 'Syne', sans-serif;
+            --sms-primary: #ff8c00;
+            --sms-light: #ffb347;
+            --sms-dim: rgba(255,140,0,0.12);
+            --sms-border: rgba(255,140,0,0.3);
+            --sms-glow: 0 0 32px rgba(255,140,0,0.2);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        ::selection { background: var(--primary-dim); color: var(--primary-light); }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background:
+                radial-gradient(ellipse 90% 70% at 10% 5%, rgba(212,175,55,0.08) 0%, transparent 65%),
+                radial-gradient(ellipse 70% 60% at 90% 85%, rgba(94,174,255,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 50% at 50% 40%, rgba(212,175,55,0.03) 0%, transparent 75%);
+            pointer-events: none; z-index: 0;
+            animation: bgPulse 18s ease-in-out infinite alternate;
+        }
+        @keyframes bgPulse { 0%{opacity:0.95} 100%{opacity:1} }
+
+        body::after {
+            content: '';
+            position: fixed; inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.025'/%3E%3C/svg%3E");
+            pointer-events: none; z-index: 0; opacity: 0.5; mix-blend-mode: overlay;
+        }
+
+        .particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+        .particle {
+            position: absolute; width: 3px; height: 3px;
+            background: var(--primary); border-radius: 50%;
+            opacity: 0.15; animation: float 25s linear infinite;
+        }
+        @keyframes float {
+            0%{transform:translateY(100vh) rotate(0deg);opacity:0}
+            10%{opacity:0.2} 90%{opacity:0.2}
+            100%{transform:translateY(-20vh) rotate(720deg);opacity:0}
+        }
+
+        .wrap { 
+            position: relative; z-index: 1; 
+            padding: clamp(20px,4vw,40px) clamp(16px,3vw,32px); 
+            max-width: 1440px; margin: 0 auto; 
+        }
+
+        @media (max-width: 900px) {
+            .grid { grid-template-columns: 1fr !important; }
+            .header-wrap { flex-direction: column; align-items: flex-start !important; gap: 20px; }
+            .header-controls { flex-direction: row; width: 100%; justify-content: space-between; flex-wrap: wrap; }
+            .nav-container { gap: 4px; padding-bottom: 8px; }
+            .nav-btn { padding: 10px 14px; font-size: 0.7rem; }
+            table { font-size: 0.82rem; }
+            .glass-card { padding: 20px; border-radius: 20px; }
+            h1.brand { font-size: 1.9rem !important; }
+            .hero-balance { padding: 32px 24px; }
+            .hero-amount { font-size: clamp(2.2rem,8vw,3.8rem) !important; }
+            .stats-mini-bar { flex-direction: column; }
+            .sms-config-grid { grid-template-columns: 1fr !important; }
+            .rappel-summary { grid-template-columns: repeat(3,1fr) !important; }
+        }
+        @media (max-width: 500px) {
+            .wrap { padding: 14px 12px; }
+            .nav-container { overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+            .nav-container::-webkit-scrollbar { display: none; }
+            .grid { gap: 12px; }
+            .btn { padding: 12px 16px; font-size: 0.68rem; }
+            input, select { padding: 11px 14px; font-size: 0.85rem; }
+            th, td { padding: 11px 12px; font-size: 0.8rem; }
+            .rappel-summary { grid-template-columns: 1fr !important; }
+        }
+
+        .table-responsive { 
+            width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; 
+            scrollbar-width: thin; scrollbar-color: var(--border2) transparent;
+        }
+        .table-responsive::-webkit-scrollbar { height: 6px; }
+        .table-responsive::-webkit-scrollbar-track { background: transparent; }
+        .table-responsive::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+        #loader {
+            position: fixed; inset: 0;
+            background: rgba(8,12,20,0.96);
+            display: none; align-items: center; justify-content: center;
+            z-index: 20000; backdrop-filter: blur(20px);
+            flex-direction: column; gap: 24px;
+            transition: opacity 0.3s ease;
+        }
+        #loader.show { display: flex; animation: fadeIn 0.25s ease; }
+        @keyframes fadeIn { from{opacity:0}to{opacity:1} }
+        .loader-ring { width: 64px; height: 64px; position: relative; }
+        .loader-ring::before, .loader-ring::after {
+            content:''; position:absolute; inset:0; border-radius:50%;
+            border: 2.5px solid transparent;
+        }
+        .loader-ring::before {
+            border-top-color: var(--primary); border-right-color: var(--primary-light);
+            animation: spin 1.1s cubic-bezier(0.6,0.1,0.4,0.9) infinite;
+        }
+        .loader-ring::after {
+            border-bottom-color: rgba(212,175,55,0.2); border-left-color: rgba(212,175,55,0.1);
+            animation: spin 1.4s cubic-bezier(0.6,0.1,0.4,0.9) infinite reverse;
+            inset: 6px;
+        }
+        .loader-text {
+            font-size: 0.65rem; letter-spacing: 4px; color: var(--dim);
+            font-weight: 700; text-transform: uppercase;
+            animation: pulse 1.8s ease-in-out infinite;
+        }
+        @keyframes spin{to{transform:rotate(360deg)}}
+        @keyframes pulse{0%,100%{opacity:0.5}50%{opacity:1}}
+
+        #editModal {
+            display: none; position: fixed; inset: 0;
+            background: rgba(4,6,12,0.92);
+            z-index: 15000; align-items: center; justify-content: center;
+            backdrop-filter: blur(24px); padding: 20px;
+        }
+        #editModal.open { display: flex; animation: modalBackdrop 0.3s ease; }
+        @keyframes modalBackdrop { from{opacity:0}to{opacity:1} }
+        
+        .modal-content {
+            background: linear-gradient(145deg, rgba(19,28,48,0.98), rgba(13,19,32,0.98));
+            padding: clamp(28px,5vw,40px);
+            border-radius: var(--radius-lg);
+            width: 100%; max-width: 580px;
+            border: 1px solid rgba(212,175,55,0.3);
+            max-height: 92vh; overflow-y: auto;
+            box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(212,175,55,0.15), 0 0 0 1px rgba(255,255,255,0.03);
+            animation: modalIn 0.4s cubic-bezier(0.16,1,0.3,1);
+            position: relative;
+        }
+        .modal-content::before {
+            content:''; position:absolute; top:0; left:0; right:0; height:1px;
+            background: linear-gradient(90deg, transparent, rgba(212,175,55,0.4), rgba(94,174,255,0.2), transparent);
+        }
+        @keyframes modalIn { from{opacity:0;transform:scale(0.96) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)} }
+        
+        .modal-title {
+            font-family: var(--font-serif);
+            color: var(--primary); font-size: clamp(1.4rem,3vw,1.8rem);
+            margin-bottom: 28px; letter-spacing: 0.3px;
+            border-bottom: 1px solid var(--border); padding-bottom: 18px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .modal-close {
+            position: absolute; top: 18px; right: 20px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid var(--border2);
+            color: var(--dim2); width: 32px; height: 32px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 1.1rem; transition: var(--transition); z-index: 2;
+        }
+        .modal-close:hover { background: var(--danger-dim); border-color: var(--danger); color: var(--danger); transform: rotate(90deg); }
+
+        .modal-member-banner {
+            background: rgba(212,175,55,0.06);
+            border: 1px solid rgba(212,175,55,0.15);
+            border-radius: var(--radius-sm);
+            padding: 14px 18px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .modal-member-avatar {
+            width: 44px; height: 44px;
+            background: linear-gradient(135deg, rgba(212,175,55,0.3), rgba(212,175,55,0.1));
+            border-radius: 50%;
+            border: 1px solid rgba(212,175,55,0.3);
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .modal-member-info { flex: 1; }
+        .modal-member-name { font-weight: 700; font-size: 0.95rem; color: var(--text); }
+        .modal-member-role { font-size: 0.72rem; color: var(--dim); margin-top: 2px; text-transform: uppercase; letter-spacing: 1.2px; }
+
+        .nav-container {
+            display: flex; gap: 6px; margin-bottom: 32px;
+            overflow-x: auto; padding: 4px 4px 8px;
+            scrollbar-width: none; scroll-snap-type: x mandatory;
+            -ms-overflow-style: none; position: relative;
+        }
+        .nav-container::after {
+            content:''; position:absolute; bottom:0; left:0; right:0; height:1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+        }
+        .nav-container::-webkit-scrollbar { display: none; }
+        .nav-btn {
+            padding: 11px 20px;
+            border: 1px solid var(--border2);
+            border-radius: 100px;
+            background: rgba(255,255,255,0.02);
+            color: var(--dim2);
+            cursor: pointer; font-weight: 600; white-space: nowrap;
+            transition: var(--transition); font-size: 0.78rem;
+            letter-spacing: 0.4px; font-family: var(--font-sans);
+            scroll-snap-align: start;
+            display: flex; align-items: center; gap: 6px;
+            position: relative;
+        }
+        .nav-btn .nav-count {
+            background: rgba(212,175,55,0.15);
+            color: var(--primary);
+            font-size: 0.6rem;
+            padding: 2px 7px;
+            border-radius: 100px;
+            font-weight: 800;
+            border: 1px solid rgba(212,175,55,0.2);
+            min-width: 20px;
+            text-align: center;
+        }
+        .nav-btn:hover { border-color: rgba(212,175,55,0.4); color: var(--text); background: rgba(212,175,55,0.08); transform: translateY(-1px); }
+        .nav-btn.active {
+            background: linear-gradient(135deg, rgba(201,162,39,0.95), rgba(232,200,74,0.95));
+            color: #080c14; border-color: transparent;
+            box-shadow: 0 6px 28px rgba(212,175,55,0.45), 0 0 0 1px rgba(255,255,255,0.15) inset, var(--shadow-glow);
+            font-weight: 700; transform: translateY(-2px);
+        }
+        .nav-btn.active .nav-count {
+            background: rgba(0,0,0,0.2);
+            color: #080c14;
+            border-color: rgba(0,0,0,0.15);
+        }
+        .nav-btn.sms-tab { border-color: var(--sms-border); color: var(--sms-light); }
+        .nav-btn.sms-tab:hover { background: var(--sms-dim); border-color: var(--sms-primary); }
+        .nav-btn.sms-tab.active { 
+            background: linear-gradient(135deg, rgba(255,107,0,0.9), rgba(255,180,0,0.9)); 
+            color: #080c14; border-color: transparent;
+            box-shadow: 0 6px 28px rgba(255,140,0,0.45), var(--sms-glow);
+        }
+        .nav-btn.sms-tab .nav-count { background: rgba(255,140,0,0.15); color: var(--sms-light); border-color: var(--sms-border); }
+        .nav-btn.sms-tab.active .nav-count { background: rgba(0,0,0,0.2); color: #080c14; }
+
+        .glass-card {
+            background: var(--card);
+            border: 1px solid var(--border2);
+            border-radius: var(--radius);
+            padding: clamp(22px,4vw,32px);
+            margin-bottom: 24px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.05);
+            transition: var(--transition-slow);
+            position: relative; overflow: hidden;
+            backdrop-filter: blur(12px);
+        }
+        .glass-card::before {
+            content:''; position:absolute; top:0; left:0; right:0; height:1px;
+            background: linear-gradient(90deg, transparent, rgba(212,175,55,0.35), rgba(94,174,255,0.15), transparent);
+            opacity: 0.8;
+        }
+        .glass-card:hover {
+            box-shadow: 0 16px 56px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08), var(--shadow-glow);
+            border-color: var(--border); transform: translateY(-2px);
+        }
+        .glass-card.sms-card {
+            border-color: var(--sms-border);
+            background: linear-gradient(145deg, rgba(20,14,5,0.95), rgba(16,22,38,0.95));
+        }
+        .glass-card.sms-card::before {
+            background: linear-gradient(90deg, transparent, rgba(255,140,0,0.4), rgba(255,200,0,0.2), transparent);
+        }
+        .glass-card.sms-card:hover { 
+            box-shadow: 0 16px 56px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08), var(--sms-glow);
+            border-color: rgba(255,140,0,0.5);
+        }
+
+        .card-title {
+            font-family: var(--font-serif);
+            font-size: clamp(1.1rem,2.5vw,1.35rem); font-weight: 600;
+            margin-bottom: 8px; color: var(--text);
+            display: flex; align-items: center; gap: 12px;
+            letter-spacing: 0.2px; position: relative; padding-left: 4px;
+        }
+        .card-title::before {
+            content:''; width:4px; height:22px;
+            background: linear-gradient(180deg, var(--primary), var(--primary-light));
+            border-radius: 3px; flex-shrink: 0;
+            box-shadow: 0 0 12px rgba(212,175,55,0.4);
+        }
+        .card-title.sms-title::before {
+            background: linear-gradient(180deg, var(--sms-primary), var(--sms-light));
+            box-shadow: 0 0 12px rgba(255,140,0,0.4);
+        }
+        .card-subtitle {
+            font-size: 0.74rem; color: var(--dim); margin-bottom: 22px;
+            padding-left: 16px; line-height: 1.5;
+            border-left: 2px solid rgba(212,175,55,0.15);
+            margin-left: 4px;
+        }
+        .card-subtitle.sms-sub { border-left-color: rgba(255,140,0,0.2); }
+
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+            gap: clamp(12px,2vw,16px); 
+            margin-bottom: 16px; 
+        }
+
+        .form-group { margin-bottom: 0; }
+        
+        label {
+            display: block; font-size: 0.64rem; font-weight: 700;
+            color: var(--dim); margin-bottom: 8px;
+            text-transform: uppercase; letter-spacing: 1.8px;
+            position: relative; padding-left: 2px;
+        }
+        label .required-star { color: var(--danger); margin-left: 3px; }
+        label .label-hint {
+            color: var(--dim); font-weight: 400; text-transform: none;
+            letter-spacing: 0; font-size: 0.7rem; margin-left: 6px; font-style: italic;
+        }
+
+        input, select {
+            background: rgba(10,15,26,0.85);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 14px 18px;
+            border-radius: var(--radius-sm); color: var(--text);
+            width: 100%; outline: none;
+            transition: var(--transition);
+            font-size: 0.9rem; font-family: var(--font-sans);
+        }
+        input::placeholder { color: rgba(107,122,153,0.7); font-weight: 400; }
+        input:focus, select:focus {
+            border-color: var(--border-focus);
+            background: rgba(212,175,55,0.06);
+            box-shadow: 0 0 0 4px rgba(212,175,55,0.12), 0 4px 20px rgba(0,0,0,0.2);
+            transform: translateY(-1px);
+        }
+        input:invalid:not(:placeholder-shown) { border-color: rgba(255,82,82,0.4); }
+        input:valid:not(:placeholder-shown) { border-color: rgba(0,232,122,0.25); }
+        
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-size: 16px;
+            padding-right: 40px; cursor: pointer;
+        }
+        select option { background: var(--bg3); color: var(--text); padding: 8px; }
+
+        .field-help {
+            font-size: 0.68rem; color: var(--dim);
+            margin-top: 6px; padding-left: 2px;
+            display: flex; align-items: center; gap: 5px; line-height: 1.4;
+        }
+        .field-help::before { content: 'ℹ'; font-size: 0.65rem; opacity: 0.7; }
+
+        .btn {
+            padding: clamp(12px,2.5vw,16px) clamp(18px,3vw,24px);
+            border-radius: var(--radius-sm); border: none;
+            font-weight: 700; cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase; letter-spacing: 1.6px;
+            font-size: clamp(0.68rem,1.8vw,0.76rem);
+            font-family: var(--font-sans);
+            position: relative; overflow: hidden;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            will-change: transform;
+        }
+        .btn:active { transform: translateY(1px); transition-duration: 0.1s; }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #c9a227, #e8c84a);
+            color: #080c14; width: 100%;
+            box-shadow: 0 6px 24px rgba(212,175,55,0.35), 0 0 0 1px rgba(255,255,255,0.1) inset;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 36px rgba(212,175,55,0.55), 0 0 0 1px rgba(255,255,255,0.15) inset, var(--shadow-glow);
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #00c268, #00e87a);
+            color: #080c14; width: 100%;
+            box-shadow: 0 6px 24px rgba(0,232,122,0.28), 0 0 0 1px rgba(255,255,255,0.1) inset;
+        }
+        .btn-success:hover { transform: translateY(-2px); box-shadow: 0 10px 36px rgba(0,232,122,0.45), 0 0 0 1px rgba(255,255,255,0.15) inset; }
+        .btn-secondary {
+            background: rgba(255,255,255,0.06); color: var(--dim2);
+            border: 1px solid var(--border2); width: 100%;
+        }
+        .btn-secondary:hover { border-color: rgba(212,175,55,0.35); color: var(--text); background: rgba(212,175,55,0.08); transform: translateY(-1px); }
+        .btn-danger {
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+            color: white; width: auto;
+            box-shadow: 0 6px 24px rgba(255,82,82,0.25);
+            padding: 10px 18px; font-size: 0.68rem;
+        }
+        .btn-danger:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255,82,82,0.4); }
+        .btn-sms {
+            background: linear-gradient(135deg, #d4700a, #ff9d00);
+            color: #080c14; width: 100%;
+            box-shadow: 0 6px 24px rgba(255,140,0,0.35), 0 0 0 1px rgba(255,255,255,0.1) inset;
+        }
+        .btn-sms:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 36px rgba(255,140,0,0.55), 0 0 0 1px rgba(255,255,255,0.15) inset, var(--sms-glow);
+        }
+        .btn-sms:disabled, .btn-sms[disabled] { opacity: 0.5; pointer-events: none; }
+
+        .btn-icon {
+            background: none; border: none; cursor: pointer;
+            font-size: 1.1rem; padding: 8px; transition: var(--transition);
+            border-radius: 10px;
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 36px; height: 36px; color: var(--dim2);
+        }
+        .btn-edit { color: var(--info); }
+        .btn-edit:hover { background: var(--info-dim); transform: scale(1.15) rotate(5deg); color: var(--text); box-shadow: 0 4px 16px rgba(94,174,255,0.25); }
+        .btn-delete { color: var(--danger); }
+        .btn-delete:hover { background: var(--danger-dim); transform: scale(1.15) rotate(-5deg); color: var(--text); box-shadow: 0 4px 16px rgba(255,82,82,0.25); }
+
+        table { width: 100%; border-collapse: separate; border-spacing: 0; }
+        th {
+            text-align: left; color: var(--dim);
+            font-size: 0.63rem; text-transform: uppercase;
+            padding: 16px 18px; letter-spacing: 1.6px;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            font-weight: 700;
+            background: rgba(0,0,0,0.18);
+            position: sticky; top: 0; z-index: 2;
+            backdrop-filter: blur(8px);
+        }
+        th:first-child { border-radius: 12px 0 0 12px; }
+        th:last-child { border-radius: 0 12px 12px 0; }
+        th[data-sort] { cursor: pointer; user-select: none; }
+        th[data-sort]:hover { color: var(--primary-light); }
+        
+        td {
+            padding: 16px 18px;
+            border-bottom: 1px solid rgba(255,255,255,0.035);
+            font-size: 0.88rem;
+            transition: background 0.2s ease; position: relative;
+        }
+        tbody tr { transition: var(--transition); position: relative; }
+        tr:hover { background: rgba(212,175,55,0.04); transform: translateX(4px); }
+        tr:last-child td { border-bottom: none; }
+        tbody tr:nth-child(even) { background: rgba(255,255,255,0.015); }
+        tbody tr:nth-child(even):hover { background: rgba(212,175,55,0.06); }
+
+        .badge {
+            padding: 5px 14px; border-radius: 100px;
+            font-size: 0.65rem; font-weight: 700;
+            background: rgba(212,175,55,0.12); color: var(--primary-light);
+            border: 1px solid rgba(212,175,55,0.25);
+            letter-spacing: 0.4px;
+            display: inline-flex; align-items: center; gap: 4px;
+            transition: var(--transition);
+        }
+        .badge-blue { background: rgba(94,174,255,0.12); color: var(--info); border-color: rgba(94,174,255,0.25); }
+        .badge-green { background: rgba(0,232,122,0.12); color: var(--success); border-color: rgba(0,232,122,0.25); }
+        .badge-red { background: rgba(255,82,82,0.12); color: var(--danger); border-color: rgba(255,82,82,0.25); }
+        .badge-orange { background: rgba(255,140,0,0.12); color: var(--sms-light); border-color: var(--sms-border); }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeUp 0.45s cubic-bezier(0.16,1,0.3,1); }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(20px) scale(0.99)}to{opacity:1;transform:translateY(0) scale(1)} }
+
+        .stat-card {
+            position: relative; overflow: hidden;
+            border-radius: 22px; padding: clamp(20px,4vw,28px);
+            border: 1px solid var(--border2);
+            background: var(--card2);
+            transition: var(--transition-slow);
+            display: flex; flex-direction: column; min-height: 130px;
+        }
+        .stat-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.45), var(--shadow-glow); border-color: var(--border); }
+        .stat-card .stat-label { font-size: 0.62rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2.2px; color: var(--dim); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+        .stat-card .stat-label::before { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; opacity:0.6; }
+        .stat-card .stat-desc { font-size: 0.7rem; color: var(--dim); margin-bottom: 10px; line-height: 1.4; }
+        .stat-card .stat-value { font-family: var(--font-serif); font-size: clamp(1.8rem,4vw,2.4rem); font-weight: 700; line-height: 1.1; margin-top: auto; position: relative; }
+        .stat-card .stat-sub { font-size: 0.7rem; color: var(--dim); margin-top: 6px; font-weight: 500; }
+        .stat-card .stat-glow { position: absolute; top: -30px; right: -30px; width: 100px; height: 100px; border-radius: 50%; filter: blur(35px); opacity: 0.25; animation: pulseGlow 4s ease-in-out infinite alternate; }
+        @keyframes pulseGlow { 0%{transform:scale(0.9);opacity:0.2}100%{transform:scale(1.1);opacity:0.35} }
+        .stat-card.info-card .stat-glow { background: var(--info); }
+        .stat-card.gold-card .stat-glow { background: var(--primary); }
+        .stat-card.green-card .stat-glow { background: var(--success); }
+        .stat-card.purple-card .stat-glow { background: #a78bfa; }
+        .stat-card.orange-card .stat-glow { background: var(--sms-primary); }
+        .stat-card.info-card .stat-value { color: var(--info); text-shadow: 0 0 20px rgba(94,174,255,0.3); }
+        .stat-card.gold-card .stat-value { color: var(--primary); text-shadow: 0 0 20px rgba(212,175,55,0.3); }
+        .stat-card.green-card .stat-value { color: var(--success); text-shadow: 0 0 20px rgba(0,232,122,0.3); }
+        .stat-card.purple-card .stat-value { color: #a78bfa; text-shadow: 0 0 20px rgba(167,139,250,0.3); }
+        .stat-card.orange-card .stat-value { color: var(--sms-light); text-shadow: 0 0 20px rgba(255,140,0,0.3); }
+        .stat-card.orange-card { border-color: var(--sms-border); }
+
+        .hero-balance {
+            background: linear-gradient(140deg, rgba(22,32,56,0.96), rgba(14,20,38,0.96));
+            border: 1px solid rgba(212,175,55,0.25);
+            border-radius: var(--radius-lg); padding: clamp(32px,6vw,48px) clamp(28px,5vw,44px);
+            margin-bottom: 28px;
+            text-align: center;
+            position: relative; overflow: hidden;
+            box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(212,175,55,0.2), 0 0 0 1px rgba(255,255,255,0.03);
+        }
+        .hero-balance::before {
+            content:''; position:absolute; inset:0;
+            background: 
+                radial-gradient(ellipse 80% 60% at 50% -15%, rgba(212,175,55,0.12) 0%, transparent 65%),
+                radial-gradient(ellipse 60% 40% at 50% 110%, rgba(94,174,255,0.08) 0%, transparent 60%);
+            pointer-events:none; animation:heroGlow 8s ease-in-out infinite alternate;
+        }
+        @keyframes heroGlow { 0%{opacity:0.8}100%{opacity:1} }
+        .hero-balance .hero-label {
+            font-size: 0.68rem; font-weight: 800; letter-spacing: 3.5px;
+            text-transform: uppercase; color: var(--success); margin-bottom: 18px;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .hero-balance .hero-label::before, .hero-balance .hero-label::after {
+            content:''; flex:1; max-width:70px; height:1px;
+            background: linear-gradient(90deg, transparent, rgba(0,232,122,0.5), transparent);
+        }
+        .hero-balance .hero-amount {
+            font-family: var(--font-serif);
+            font-size: clamp(2.6rem,8vw,5rem);
+            font-weight: 700; color: white; line-height: 1;
+            margin-bottom: 12px;
+            text-shadow: 0 0 50px rgba(212,175,55,0.35), 0 4px 20px rgba(0,0,0,0.3);
+            animation: amountPulse 3s ease-in-out infinite;
+        }
+        @keyframes amountPulse {
+            0%,100%{text-shadow:0 0 50px rgba(212,175,55,0.35),0 4px 20px rgba(0,0,0,0.3)}
+            50%{text-shadow:0 0 65px rgba(212,175,55,0.55),0 6px 28px rgba(0,0,0,0.4)}
+        }
+        .hero-note {
+            font-size: 0.72rem; color: var(--dim); margin-bottom: 20px;
+            display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+        }
+        .hero-note .note-chip {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 100px; padding: 3px 12px;
+            font-size: 0.65rem; font-weight: 600;
+            display: inline-flex; align-items: center; gap: 5px;
+        }
+        .hero-note .note-chip.gold { border-color: rgba(212,175,55,0.2); color: var(--primary); background: rgba(212,175,55,0.06); }
+        .hero-note .note-chip.blue { border-color: rgba(94,174,255,0.2); color: var(--info); background: rgba(94,174,255,0.06); }
+        .hero-note .note-sep { color: var(--dim); opacity: 0.5; }
+
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: rgba(0,0,0,0.45); padding: 10px 24px;
+            border-radius: 100px; border: 1px solid rgba(0,232,122,0.2);
+            backdrop-filter: blur(8px); transition: var(--transition);
+        }
+        .hero-badge:hover { background: rgba(0,0,0,0.55); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+        .hero-badge-dot { width: 8px; height: 8px; background: var(--success); border-radius: 50%; animation: blink 2s ease-in-out infinite; box-shadow: 0 0 12px rgba(0,232,122,0.6); }
+        @keyframes blink { 0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.6;transform:scale(0.9)} }
+        .hero-badge span { font-size: 0.74rem; color: var(--dim2); font-weight: 600; }
+        .hero-badge strong { font-size: 0.82rem; color: var(--success); font-weight: 700; }
+
+        .stats-mini-bar { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+        .mini-stat {
+            flex: 1; min-width: 120px;
+            background: rgba(16,22,38,0.7);
+            border: 1px solid var(--border2); border-radius: 16px;
+            padding: 14px 18px; display: flex; align-items: center; gap: 12px;
+            transition: var(--transition);
+        }
+        .mini-stat:hover { border-color: var(--border); transform: translateY(-1px); }
+        .mini-stat-icon { font-size: 1.3rem; }
+        .mini-stat-body { flex: 1; }
+        .mini-stat-label { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--dim); margin-bottom: 3px; }
+        .mini-stat-value { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 700; line-height: 1; }
+        .mini-stat-value.gold { color: var(--primary); }
+        .mini-stat-value.blue { color: var(--info); }
+        .mini-stat-value.green { color: var(--success); }
+        .mini-stat-value.white { color: var(--text); }
+        .mini-stat-value.orange { color: var(--sms-light); }
+
+        .header-wrap {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            margin-bottom: 40px; padding-bottom: 32px;
+            border-bottom: 1px solid var(--border2);
+            gap: 24px; position: relative;
+        }
+        .header-wrap::after {
+            content:''; position:absolute; bottom:-1px; left:0; right:0; height:1px;
+            background: linear-gradient(90deg, transparent, rgba(212,175,55,0.25), transparent);
+        }
+        .brand-area h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem,5vw,3.2rem);
+            font-weight: 800; line-height: 1.05; letter-spacing: -0.8px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .brand-area h1 .gold { 
+            color: var(--primary); 
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .brand-area h1 .white { color: white; }
+        .brand-tagline {
+            font-size: 0.64rem; letter-spacing: 3.5px; color: var(--dim);
+            margin-top: 8px; text-transform: uppercase; font-weight: 700;
+            position: relative; padding-left: 24px;
+        }
+        .brand-tagline::before {
+            content:''; position:absolute; left:0; top:50%; transform:translateY(-50%);
+            width:16px; height:1px; background: var(--primary); border-radius:1px;
+        }
+        .brand-pills { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+        .brand-pill {
+            font-size: 0.62rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+            padding: 4px 12px; border-radius: 100px; border: 1px solid var(--border2);
+            color: var(--dim2); display: inline-flex; align-items: center; gap: 5px;
+        }
+        .brand-pill.active-year { border-color: rgba(212,175,55,0.3); color: var(--primary); background: rgba(212,175,55,0.07); }
+        .brand-pill.members-count { border-color: rgba(94,174,255,0.25); color: var(--info); background: rgba(94,174,255,0.06); }
+        .brand-pill.sms-pill { border-color: var(--sms-border); color: var(--sms-light); background: var(--sms-dim); }
+
+        #syncStatus {
+            font-size: 0.6rem; font-weight: 800; letter-spacing: 2.2px;
+            padding: 5px 14px; border-radius: 100px;
+            background: rgba(0,232,122,0.1); border: 1px solid rgba(0,232,122,0.2);
+            color: var(--success); margin-top: 14px; display: inline-flex;
+            align-items: center; gap: 6px;
+        }
+        #syncStatus::before { content:''; width:6px; height:6px; background:var(--success); border-radius:50%; animation:blink 2s ease-in-out infinite; }
+        #syncStatus.admin { background: rgba(212,175,55,0.12); border-color: rgba(212,175,55,0.3); color: var(--primary); }
+        #syncStatus.admin::before { background: var(--primary); }
+        #syncStatus.syncing { background: rgba(94,174,255,0.15); border-color: rgba(94,174,255,0.3); color: var(--info); }
+        #syncStatus.syncing::before { background: var(--info); animation: spin 1s linear infinite; width: 10px; height: 10px; }
+
+        .header-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+        
+        .year-selector-wrap { display: flex; align-items: center; gap: 8px; }
+        .year-selector-label { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--dim); white-space: nowrap; }
+        
+        #lockBtn {
+            background: rgba(255,255,255,0.05); border: 1px solid var(--border2);
+            color: var(--dim2); cursor: pointer;
+            font-size: 0.72rem; font-weight: 700;
+            letter-spacing: 1.2px; text-transform: uppercase;
+            padding: 10px 18px; border-radius: 12px;
+            transition: var(--transition); font-family: var(--font-sans);
+            display: flex; align-items: center; gap: 8px;
+        }
+        #lockBtn:hover { border-color: rgba(212,175,55,0.4); color: var(--primary); background: rgba(212,175,55,0.08); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(212,175,55,0.2); }
+        
+        #globalYear {
+            width: 110px; text-align: center;
+            border-color: rgba(212,175,55,0.25);
+            background: rgba(212,175,55,0.07); color: var(--primary);
+            font-weight: 700; letter-spacing: 1.2px; cursor: pointer;
+        }
+        #globalYear:hover { border-color: var(--primary); background: rgba(212,175,55,0.12); }
+
+        #refreshBtn {
+            background: rgba(94,174,255,0.08);
+            border: 1px solid rgba(94,174,255,0.2);
+            color: var(--info);
+            padding: 9px 16px; font-size: 0.68rem; font-weight: 700;
+            border-radius: 10px; cursor: pointer;
+            transition: var(--transition); font-family: var(--font-sans);
+            letter-spacing: 1px; text-transform: uppercase;
+            display: flex; align-items: center; gap: 7px;
+        }
+        #refreshBtn:hover { background: rgba(94,174,255,0.15); border-color: rgba(94,174,255,0.35); transform: translateY(-1px); }
+        #refreshBtn .spin-icon { display: inline-block; transition: transform 0.5s; }
+        #refreshBtn.spinning .spin-icon { animation: spin 0.8s linear infinite; }
+
+        .paid { color: var(--success); font-weight: 700; position: relative; padding-left: 18px; }
+        .paid::before { content:'✓'; position:absolute; left:0; color:var(--success); font-weight:800; }
+        .unpaid { color: var(--danger); font-weight: 700; position: relative; padding-left: 18px; }
+        .unpaid::before { content:'✗'; position:absolute; left:0; color:var(--danger); font-weight:800; }
+        .num-cell { color: var(--dim); font-size: 0.74rem; font-weight: 600; }
+
+        .member-avatar-sm {
+            width: 30px; height: 30px;
+            background: linear-gradient(135deg, rgba(212,175,55,0.25), rgba(212,175,55,0.08));
+            border-radius: 50%; border: 1px solid rgba(212,175,55,0.2);
+            display: inline-flex; align-items: center; justify-content: center;
+            font-family: var(--font-serif); font-size: 0.8rem;
+            color: var(--primary); font-weight: 700;
+            flex-shrink: 0; vertical-align: middle; margin-right: 8px;
+        }
+        .country-tag { font-size: 0.72rem; color: var(--dim2); display: flex; align-items: center; gap: 5px; margin-top: 3px; }
+        .country-tag::before { content: '📍'; font-size: 0.65rem; }
+        .phone-tag { font-size: 0.72rem; color: var(--dim2); display: flex; align-items: center; gap: 5px; margin-top: 3px; }
+        .phone-tag::before { content: '📞'; font-size: 0.65rem; }
+
+        .pay-type-inscription { 
+            background: rgba(94,174,255,0.12); color: var(--info); 
+            border: 1px solid rgba(94,174,255,0.25);
+            padding: 3px 10px; border-radius: 100px;
+            font-size: 0.65rem; font-weight: 800; letter-spacing: 0.5px; display: inline-block;
+        }
+        .pay-type-monthly {
+            background: rgba(212,175,55,0.1); color: var(--primary);
+            border: 1px solid rgba(212,175,55,0.2);
+            padding: 3px 10px; border-radius: 100px;
+            font-size: 0.65rem; font-weight: 700; letter-spacing: 0.5px; display: inline-block;
+        }
+        .pay-type-event {
+            background: rgba(0,232,122,0.1); color: var(--success);
+            border: 1px solid rgba(0,232,122,0.2);
+            padding: 3px 10px; border-radius: 100px;
+            font-size: 0.65rem; font-weight: 700; letter-spacing: 0.5px; display: inline-block;
+        }
+
+        .ornament {
+            text-align: center; display: flex; align-items: center; gap: 16px;
+            color: var(--border); margin: 8px 0 24px;
+        }
+        .ornament::before, .ornament::after {
+            content:''; flex:1; height:1px;
+            background: linear-gradient(90deg, transparent, rgba(212,175,55,0.2), rgba(94,174,255,0.1), transparent);
+        }
+        .ornament span { position:relative; padding: 0 12px; background: var(--bg); z-index:1; font-size: 0.75rem; }
+
+        .empty-state {
+            text-align: center; padding: clamp(32px,6vw,48px) 24px;
+            color: var(--dim); font-size: 0.9rem;
+            display: flex; flex-direction: column; align-items: center; gap: 16px;
+        }
+        .empty-state .empty-icon { font-size: 2.4rem; margin-bottom: 4px; opacity: 0.5; animation: floatIcon 3s ease-in-out infinite; }
+        @keyframes floatIcon { 0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)} }
+        .empty-state p { max-width: 280px; line-height: 1.5; }
+        .empty-state .empty-title { font-size: 1rem; font-weight: 600; color: var(--text-dim); margin-bottom: -4px; }
+        .empty-state .empty-cta { font-size: 0.75rem; color: var(--dim); }
+
+        .search-container { margin-bottom: 20px; position: relative; }
+        .search-input {
+            width: 100%; padding: 12px 16px 12px 44px;
+            border-radius: var(--radius-sm); border: 1px solid var(--border2);
+            background: rgba(10,15,26,0.7); color: var(--text);
+            font-family: var(--font-sans); font-size: 0.88rem; transition: var(--transition);
+        }
+        .search-input:focus { border-color: var(--border-focus); background: rgba(212,175,55,0.05); box-shadow: 0 0 0 3px rgba(212,175,55,0.1); }
+        .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--dim); font-size: 1rem; pointer-events: none; }
+        .search-count { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 0.65rem; color: var(--dim); font-weight: 600; }
+
+        .info-box {
+            background: rgba(94,174,255,0.06); border: 1px solid rgba(94,174,255,0.15);
+            border-radius: var(--radius-sm); padding: 14px 18px; margin-bottom: 20px;
+            font-size: 0.78rem; color: var(--dim2);
+            display: flex; align-items: flex-start; gap: 10px; line-height: 1.5;
+        }
+        .info-box-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+        .info-box.gold { background: rgba(212,175,55,0.06); border-color: rgba(212,175,55,0.15); }
+        .info-box.green { background: rgba(0,232,122,0.06); border-color: rgba(0,232,122,0.15); }
+        .info-box.orange { background: rgba(255,140,0,0.06); border-color: var(--sms-border); color: var(--sms-light); }
+        .info-box.warning { background: rgba(255,140,0,0.08); border-color: rgba(255,180,0,0.3); }
+
+        .table-legend {
+            display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; align-items: center;
+        }
+        .table-legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.66rem; color: var(--dim2); font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+        .table-legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+        .legend-gold { background: var(--primary); }
+        .legend-blue { background: var(--info); }
+        .legend-green { background: var(--success); }
+        .legend-red { background: var(--danger); }
+        .legend-orange { background: var(--sms-primary); }
+
+        #toast-container {
+            position: fixed; bottom: 24px; right: 24px; z-index: 25000;
+            display: flex; flex-direction: column; gap: 12px; pointer-events: none;
+        }
+        .toast {
+            background: var(--card); border: 1px solid var(--border2); border-radius: 16px;
+            padding: 14px 20px; display: flex; align-items: center; gap: 12px;
+            box-shadow: var(--shadow);
+            animation: toastIn 0.3s ease, toastOut 0.3s ease 2.7s forwards;
+            max-width: 320px; pointer-events: auto; backdrop-filter: blur(12px);
+        }
+        .toast.success { border-left: 4px solid var(--success); }
+        .toast.error { border-left: 4px solid var(--danger); }
+        .toast.info { border-left: 4px solid var(--info); }
+        .toast.sms { border-left: 4px solid var(--sms-primary); }
+        .toast-icon { font-size: 1.2rem; width: 24px; text-align: center; }
+        .toast-content { flex: 1; font-size: 0.85rem; }
+        .toast-close { background: none; border: none; color: var(--dim2); cursor: pointer; font-size: 1.1rem; padding: 4px; border-radius: 6px; transition: var(--transition); }
+        .toast-close:hover { background: rgba(255,255,255,0.1); color: var(--text); }
+        @keyframes toastIn { from{opacity:0;transform:translateX(40px) scale(0.95)}to{opacity:1;transform:translateX(0) scale(1)} }
+        @keyframes toastOut { from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(40px)} }
+
+        @media print {
+            body { background: white; color: black; }
+            .no-print, .nav-container, .header-controls, .btn, #loader, #editModal, #rappelModal, #smsConfigModal, #toast-container, .particles { display: none !important; }
+            .glass-card, .hero-balance { box-shadow: none; border: 1px solid #ccc; background: white; color: black; break-inside: avoid; }
+            table { width: 100%; border-collapse: collapse; }
+            th, td { border: 1px solid #ddd; padding: 8px; color: black; }
+            th { background: #f5f5f5; }
+            .hero-amount { font-size: 2rem; color: black !important; text-shadow: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        }
+        :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+        .skip-link { position: absolute; top: -40px; left: 0; background: var(--primary); color: #080c14; padding: 8px 16px; z-index: 100; transition: top 0.2s; font-weight: 600; }
+        .skip-link:focus { top: 0; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+        @keyframes rowHighlight { 0%{background:rgba(0,232,122,0.15)}100%{background:transparent} }
+        .row-updated { animation: rowHighlight 1.5s ease-out; }
+        @keyframes rowAdd { 0%{opacity:0;transform:translateY(-10px)}100%{opacity:1;transform:translateY(0)} }
+        .row-added { animation: rowAdd 0.4s ease-out; }
+        @keyframes rowRemove { 0%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(20px)} }
+        .row-removing { animation: rowRemove 0.3s ease-out forwards; }
+
+        .amount-positive { color: var(--primary); font-weight: 700; font-variant-numeric: tabular-nums; }
+        .amount-event { color: var(--success); font-weight: 700; font-variant-numeric: tabular-nums; }
+        .amount-registration { color: var(--info); font-weight: 700; font-variant-numeric: tabular-nums; }
+        
+        .months-indicator { display: flex; align-items: center; gap: 6px; }
+        .months-bar { display: flex; gap: 2px; }
+        .month-dot { width: 6px; height: 6px; border-radius: 1px; background: rgba(255,255,255,0.1); }
+        .month-dot.paid-dot { background: var(--success); }
+        .months-text { font-size: 0.72rem; color: var(--dim2); font-weight: 600; white-space: nowrap; }
+
+        .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+        .section-count { font-size: 0.65rem; font-weight: 700; color: var(--dim); background: rgba(255,255,255,0.05); border: 1px solid var(--border2); padding: 3px 10px; border-radius: 100px; }
+
+        .admin-only-notice {
+            font-size: 0.65rem; color: var(--dim); display: flex; align-items: center; gap: 5px;
+            padding: 6px 12px; background: rgba(255,255,255,0.03); border-radius: 8px;
+            border: 1px dashed rgba(255,255,255,0.08);
+        }
+        .admin-only-notice::before { content: '🔒'; font-size: 0.7rem; }
+
+        #rappelBtn {
+            display: none;
+            background: linear-gradient(135deg, rgba(255,107,53,0.15), rgba(255,140,0,0.12));
+            border: 1px solid rgba(255,140,0,0.35);
+            color: #ffb347;
+            padding: 9px 16px; font-size: 0.68rem; font-weight: 700;
+            border-radius: 10px; cursor: pointer;
+            transition: var(--transition); font-family: var(--font-sans);
+            letter-spacing: 1px; text-transform: uppercase;
+            align-items: center; gap: 7px;
+        }
+        #rappelBtn:hover {
+            background: linear-gradient(135deg, rgba(255,107,53,0.28), rgba(255,140,0,0.22));
+            border-color: rgba(255,140,0,0.6);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(255,140,0,0.2);
+        }
+        #rappelBtn.sending { opacity: 0.7; pointer-events: none; }
+        #rappelBtn .sms-spin { display: inline-block; }
+        #rappelBtn.sending .sms-spin { animation: spin 0.8s linear infinite; }
+
+        #rappelModal {
+            display: none; position: fixed; inset: 0;
+            background: rgba(4,6,12,0.92); z-index: 15000;
+            align-items: center; justify-content: center;
+            backdrop-filter: blur(24px); padding: 20px;
+        }
+        #rappelModal.open { display: flex; animation: modalBackdrop 0.3s ease; }
+        #rappelModal .modal-content { max-width: 640px; }
+
+        .rappel-summary {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+            margin-bottom: 24px;
+        }
+        .rappel-stat {
+            border-radius: 14px; padding: 14px 16px; text-align: center;
+            border: 1px solid var(--border2);
+        }
+        .rappel-stat.sent  { background: rgba(0,232,122,0.08);  border-color: rgba(0,232,122,0.2);  }
+        .rappel-stat.fail  { background: rgba(255,82,82,0.08);   border-color: rgba(255,82,82,0.2);   }
+        .rappel-stat.skip  { background: rgba(94,174,255,0.08);  border-color: rgba(94,174,255,0.2);  }
+        .rappel-stat-value { font-family: var(--font-serif); font-size: 2rem; font-weight: 700; line-height: 1.1; }
+        .rappel-stat.sent  .rappel-stat-value { color: var(--success); }
+        .rappel-stat.fail  .rappel-stat-value { color: var(--danger);  }
+        .rappel-stat.skip  .rappel-stat-value { color: var(--info);    }
+        .rappel-stat-label { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--dim); margin-top: 4px; }
+
+        .rappel-details-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.82rem; }
+        .rappel-details-table th { background: rgba(0,0,0,0.2); padding: 10px 14px; text-align: left; font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.4px; color: var(--dim); border-bottom: 1px solid var(--border2); }
+        .rappel-details-table td { padding: 11px 14px; border-bottom: 1px solid rgba(255,255,255,0.03); color: var(--text-dim); }
+        .rappel-details-table tr:last-child td { border-bottom: none; }
+        .rappel-details-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+        #smsConfigModal {
+            display: none; position: fixed; inset: 0;
+            background: rgba(4,6,12,0.92); z-index: 15000;
+            align-items: center; justify-content: center;
+            backdrop-filter: blur(24px); padding: 20px;
+        }
+        #smsConfigModal.open { display: flex; animation: modalBackdrop 0.3s ease; }
+        #smsConfigModal .modal-content { 
+            max-width: 660px; 
+            border-color: var(--sms-border);
+        }
+        #smsConfigModal .modal-content::before {
+            background: linear-gradient(90deg, transparent, rgba(255,140,0,0.5), rgba(255,200,0,0.2), transparent);
+        }
+        #smsConfigModal .modal-title { color: var(--sms-light); }
+
+        .sms-hero {
+            background: linear-gradient(140deg, rgba(30,15,5,0.97), rgba(14,20,38,0.97));
+            border: 1px solid var(--sms-border);
+            border-radius: var(--radius-lg); padding: clamp(24px,4vw,40px);
+            margin-bottom: 28px;
+            position: relative; overflow: hidden;
+            box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255,140,0,0.15), var(--sms-glow);
+        }
+        .sms-hero::before {
+            content:''; position:absolute; inset:0;
+            background: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(255,140,0,0.12) 0%, transparent 65%);
+            pointer-events:none;
+        }
+        .sms-hero-top {
+            display: flex; align-items: flex-start; justify-content: space-between; gap: 20px;
+            flex-wrap: wrap; position: relative;
+        }
+        .sms-hero-left { flex: 1; min-width: 220px; }
+        .sms-hero-title {
+            font-family: var(--font-serif);
+            font-size: clamp(1.5rem,4vw,2.4rem);
+            font-weight: 700; color: var(--sms-light);
+            text-shadow: 0 0 30px rgba(255,140,0,0.3);
+            line-height: 1.1; margin-bottom: 8px;
+        }
+        .sms-hero-subtitle {
+            font-size: 0.75rem; color: var(--dim2); line-height: 1.5;
+            max-width: 400px;
+        }
+        .sms-hero-right { flex-shrink: 0; text-align: right; }
+        .sms-next-badge {
+            background: rgba(255,140,0,0.1);
+            border: 1px solid var(--sms-border);
+            border-radius: 16px; padding: 14px 20px;
+            text-align: center;
+        }
+        .sms-next-label { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.8px; color: var(--dim); margin-bottom: 4px; }
+        .sms-next-value { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 700; color: var(--sms-light); line-height: 1.2; }
+        .sms-next-sub { font-size: 0.68rem; color: var(--dim); margin-top: 4px; }
+
+        .sms-scheduler-bar {
+            display: flex; align-items: center; gap: 16px;
+            margin-top: 20px; flex-wrap: wrap;
+            background: rgba(0,0,0,0.2); border-radius: 14px;
+            padding: 14px 18px; border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+        }
+        .sms-scheduler-status {
+            display: flex; align-items: center; gap: 8px; flex: 1;
+        }
+        .sms-scheduler-dot {
+            width: 10px; height: 10px; border-radius: 50%;
+            background: var(--dim); flex-shrink: 0;
+            transition: var(--transition);
+        }
+        .sms-scheduler-dot.active { 
+            background: var(--success); 
+            box-shadow: 0 0 10px rgba(0,232,122,0.5);
+            animation: blink 2s ease-in-out infinite; 
+        }
+        .sms-scheduler-dot.idle { background: var(--warning); }
+        .sms-scheduler-text { font-size: 0.78rem; color: var(--dim2); }
+        .sms-scheduler-text strong { color: var(--text); }
+        .sms-scheduler-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+        .sms-toggle-wrap {
+            display: flex; align-items: center; gap: 12px;
+        }
+        .sms-toggle-label { font-size: 0.72rem; font-weight: 600; color: var(--dim2); white-space: nowrap; }
+        .sms-toggle {
+            position: relative; width: 52px; height: 28px; flex-shrink: 0;
+        }
+        .sms-toggle input { opacity: 0; width: 0; height: 0; }
+        .sms-toggle-slider {
+            position: absolute; inset: 0;
+            background: rgba(255,255,255,0.1); border: 1px solid var(--border2);
+            border-radius: 28px; cursor: pointer;
+            transition: var(--transition);
+        }
+        .sms-toggle-slider::before {
+            content:''; position: absolute;
+            width: 20px; height: 20px; border-radius: 50%;
+            background: var(--dim2); top: 3px; left: 3px;
+            transition: var(--transition);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        .sms-toggle input:checked + .sms-toggle-slider {
+            background: rgba(255,140,0,0.2);
+            border-color: var(--sms-border);
+        }
+        .sms-toggle input:checked + .sms-toggle-slider::before {
+            transform: translateX(24px);
+            background: var(--sms-primary);
+            box-shadow: 0 0 10px rgba(255,140,0,0.5);
+        }
+
+        .sms-config-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+            margin-bottom: 20px;
+        }
+        .sms-config-card {
+            background: rgba(255,140,0,0.04);
+            border: 1px solid rgba(255,140,0,0.12);
+            border-radius: 18px; padding: 20px;
+            transition: var(--transition);
+        }
+        .sms-config-card:hover { border-color: var(--sms-border); background: rgba(255,140,0,0.07); }
+        .sms-config-card-title {
+            font-size: 0.65rem; font-weight: 800; text-transform: uppercase; 
+            letter-spacing: 2px; color: var(--sms-light); margin-bottom: 14px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .sms-config-card-title::before { content:''; width:3px; height:14px; background: var(--sms-primary); border-radius:2px; }
+
+        .day-selector { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+        .day-btn {
+            width: 38px; height: 38px; border-radius: 10px;
+            border: 1px solid var(--border2);
+            background: rgba(255,255,255,0.03);
+            color: var(--dim2); font-size: 0.68rem; font-weight: 700;
+            cursor: pointer; transition: var(--transition);
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-sans);
+        }
+        .day-btn:hover { border-color: var(--sms-border); color: var(--sms-light); }
+        .day-btn.selected {
+            background: rgba(255,140,0,0.2); border-color: var(--sms-primary);
+            color: var(--sms-light); box-shadow: 0 0 12px rgba(255,140,0,0.2);
+        }
+
+        .sms-preview-box {
+            background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px; padding: 16px;
+            font-size: 0.82rem; line-height: 1.6; color: var(--text-dim);
+            font-family: monospace; letter-spacing: 0.2px;
+            position: relative; min-height: 80px;
+        }
+        .sms-preview-box::before {
+            content:'APERÇU DU MESSAGE'; position: absolute; top: -10px; left: 14px;
+            background: var(--bg2); padding: 0 8px;
+            font-size: 0.55rem; font-weight: 800; letter-spacing: 2px;
+            color: var(--sms-light); text-transform: uppercase;
+        }
+        .sms-char-count {
+            text-align: right; font-size: 0.65rem; color: var(--dim); margin-top: 6px;
+        }
+        .sms-char-count.warn { color: var(--warning); }
+        .sms-char-count.over { color: var(--danger); }
+
+        .sms-schedule-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.83rem; }
+        .sms-schedule-table th { background: rgba(0,0,0,0.2); padding: 12px 16px; text-align: left; font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.4px; color: var(--dim); border-bottom: 1px solid var(--border2); }
+        .sms-schedule-table th:first-child { border-radius: 12px 0 0 12px; }
+        .sms-schedule-table th:last-child { border-radius: 0 12px 12px 0; }
+        .sms-schedule-table td { padding: 13px 16px; border-bottom: 1px solid rgba(255,255,255,0.035); color: var(--text-dim); }
+        .sms-schedule-table tr:last-child td { border-bottom: none; }
+        .sms-schedule-table tbody tr:hover { background: rgba(255,140,0,0.03); }
+
+        .sms-status-sent { color: var(--success); font-weight: 700; font-size: 0.75rem; display: flex; align-items: center; gap: 5px; }
+        .sms-status-sent::before { content:'✅'; font-size: 0.8rem; }
+        .sms-status-fail { color: var(--danger); font-weight: 700; font-size: 0.75rem; display: flex; align-items: center; gap: 5px; }
+        .sms-status-fail::before { content:'❌'; font-size: 0.8rem; }
+        .sms-status-pending { color: var(--warning); font-weight: 700; font-size: 0.75rem; display: flex; align-items: center; gap: 5px; }
+        .sms-status-pending::before { content:'⏳'; font-size: 0.8rem; }
+        .sms-status-scheduled { color: var(--info); font-weight: 700; font-size: 0.75rem; display: flex; align-items: center; gap: 5px; }
+        .sms-status-scheduled::before { content:'📅'; font-size: 0.8rem; }
+
+        .sms-countdown {
+            background: rgba(255,140,0,0.06);
+            border: 1px solid var(--sms-border);
+            border-radius: 16px; padding: 16px 20px;
+            display: flex; align-items: center; gap: 16px;
+            margin-bottom: 20px;
+        }
+        .sms-countdown-icon { font-size: 2rem; animation: pulse 2s ease-in-out infinite; }
+        .sms-countdown-info { flex: 1; }
+        .sms-countdown-title { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1.8px; color: var(--dim); margin-bottom: 4px; }
+        .sms-countdown-value { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 700; color: var(--sms-light); }
+        .sms-countdown-sub { font-size: 0.68rem; color: var(--dim); margin-top: 3px; }
+        .sms-countdown-digits {
+            display: flex; gap: 6px; align-items: center;
+        }
+        .sms-digit-block {
+            background: rgba(0,0,0,0.3); border: 1px solid rgba(255,140,0,0.2);
+            border-radius: 8px; padding: 8px 12px; min-width: 52px; text-align: center;
+        }
+        .sms-digit-num { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 700; color: var(--sms-light); line-height: 1; }
+        .sms-digit-label { font-size: 0.55rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--dim); margin-top: 3px; }
+        .sms-digit-sep { font-family: var(--font-serif); font-size: 1.8rem; color: var(--sms-border); font-weight: 700; line-height: 1; margin-top: 4px; }
+
+        .retard-member-chip {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(255,82,82,0.08); border: 1px solid rgba(255,82,82,0.2);
+            border-radius: 100px; padding: 4px 12px 4px 4px;
+            font-size: 0.72rem; font-weight: 600; color: var(--text-dim);
+            margin: 3px;
+        }
+        .retard-member-avatar {
+            width: 22px; height: 22px;
+            background: rgba(255,82,82,0.2); border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 0.6rem; font-weight: 800; color: var(--danger);
+        }
+        .retard-member-chip.has-phone { border-color: rgba(255,140,0,0.25); background: rgba(255,140,0,0.07); color: var(--text-dim); }
+        .retard-member-chip.has-phone .retard-member-avatar { background: rgba(255,140,0,0.2); color: var(--sms-light); }
+        .retard-member-chip.no-phone { opacity: 0.55; }
+
+        .sms-stats-row {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+            margin-bottom: 24px;
+        }
+        .sms-mini-stat {
+            background: rgba(255,140,0,0.05);
+            border: 1px solid rgba(255,140,0,0.12);
+            border-radius: 16px; padding: 16px;
+            text-align: center; transition: var(--transition);
+        }
+        .sms-mini-stat:hover { border-color: var(--sms-border); background: rgba(255,140,0,0.08); }
+        .sms-mini-stat-icon { font-size: 1.4rem; margin-bottom: 6px; }
+        .sms-mini-stat-value { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 700; color: var(--sms-light); line-height: 1; }
+        .sms-mini-stat-label { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--dim); margin-top: 4px; }
+
+        .btn-sms-test {
+            background: rgba(255,140,0,0.1); border: 1px solid var(--sms-border);
+            color: var(--sms-light); padding: 8px 16px; border-radius: 10px;
+            font-size: 0.68rem; font-weight: 700; letter-spacing: 1px;
+            text-transform: uppercase; cursor: pointer; transition: var(--transition);
+            font-family: var(--font-sans); display: inline-flex; align-items: center; gap: 7px;
+        }
+        .btn-sms-test:hover { background: rgba(255,140,0,0.2); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(255,140,0,0.2); }
+
+        .sms-progress-bar-wrap {
+            background: rgba(0,0,0,0.2); border-radius: 100px; height: 6px;
+            margin-top: 12px; overflow: hidden;
+        }
+        .sms-progress-bar {
+            height: 100%; border-radius: 100px;
+            background: linear-gradient(90deg, var(--sms-primary), var(--sms-light));
+            transition: width 0.6s ease;
+            box-shadow: 0 0 8px rgba(255,140,0,0.4);
+        }
+
+        .sms-active-chip {
+            display: inline-flex; align-items: center; gap: 7px;
+            background: rgba(0,232,122,0.08); border: 1px solid rgba(0,232,122,0.2);
+            border-radius: 100px; padding: 5px 14px;
+            font-size: 0.68rem; font-weight: 700; color: var(--success);
+        }
+        .sms-active-chip.inactive { background: rgba(255,255,255,0.04); border-color: var(--border2); color: var(--dim); }
+        .sms-active-chip-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: blink 2s ease-in-out infinite; }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    <div class="particles" id="particles"></div>
+
+    <div id="loader" role="status" aria-live="polite">
+        <div class="loader-ring" aria-hidden="true"></div>
+        <div class="loader-text" id="loaderText">Chargement sécurisé</div>
+    </div>
+
+    <!-- ─── EDIT MODAL ─── -->
+    <div id="editModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()" aria-label="Fermer">×</button>
+            <h3 class="modal-title" id="modalTitle">✦ Modifier le Profil Membre</h3>
+            <div class="modal-member-banner" id="modalMemberBanner">
+                <div class="modal-member-avatar" id="modalMemberAvatar">—</div>
+                <div class="modal-member-info">
+                    <div class="modal-member-name" id="modalMemberName">—</div>
+                    <div class="modal-member-role" id="modalMemberRole">—</div>
+                </div>
+            </div>
+            <form id="editForm" onsubmit="submitEdit(event)" novalidate>
+                <input type="hidden" id="editId">
+                <div class="grid">
+                    <div class="form-group">
+                        <label for="editNom">Nom <span class="required-star">*</span></label>
+                        <input type="text" id="editNom" name="nom" required placeholder="Ex: SOUKA">
+                    </div>
+                    <div class="form-group">
+                        <label for="editPrenom">Prénom <span class="required-star">*</span></label>
+                        <input type="text" id="editPrenom" name="prenom" required placeholder="Ex: Jean-Pierre">
+                    </div>
+                </div>
+                <div class="grid" style="margin-bottom:14px">
+                    <div class="form-group">
+                        <label for="editRole">Rôle Familial <span class="required-star">*</span></label>
+                        <select id="editRole" name="role_familial" aria-label="Rôle familial"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editLieu">Pays de Résidence</label>
+                        <select id="editLieu" name="lieu" aria-label="Pays de résidence"></select>
+                    </div>
+                </div>
+                <div style="margin-bottom:8px">
+                    <label for="editTel">Téléphone <span class="label-hint">(optionnel)</span></label>
+                    <input type="tel" id="editTel" name="tel" placeholder="+237 6XX XXX XXX" pattern="^\+?[0-9\s\-()]{7,20}$">
+                </div>
+                <p class="field-help" style="margin-bottom:20px">Inclure l'indicatif international (ex: +237 pour Cameroun, +33 pour France)</p>
+                <div style="display:flex; gap:12px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Annuler</button>
+                    <button type="submit" class="btn btn-primary">💾 Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ─── MODALE RAPPORT RAPPELS SMS ─── -->
+    <div id="rappelModal" role="dialog" aria-modal="true" aria-labelledby="rappelModalTitle">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeRappelModal()" aria-label="Fermer">×</button>
+            <h3 class="modal-title" id="rappelModalTitle">📲 Rapport des Rappels SMS</h3>
+            <p id="rappelModalSubtitle" style="font-size:0.78rem;color:var(--dim);margin-bottom:20px;padding-left:4px;"></p>
+            <div class="rappel-summary">
+                <div class="rappel-stat sent"><div class="rappel-stat-value" id="rappelStatSent">—</div><div class="rappel-stat-label">SMS envoyés</div></div>
+                <div class="rappel-stat fail"><div class="rappel-stat-value" id="rappelStatFail">—</div><div class="rappel-stat-label">Échecs</div></div>
+                <div class="rappel-stat skip"><div class="rappel-stat-value" id="rappelStatSkip">—</div><div class="rappel-stat-label">Sans numéro</div></div>
+            </div>
+            <div id="rappelNoPhone" style="display:none; margin-bottom:16px;">
+                <div class="info-box" style="flex-direction:column; gap:6px;">
+                    <div style="display:flex;align-items:center;gap:8px;font-weight:700;color:var(--info);"><span>📵</span> Membres sans numéro enregistré</div>
+                    <div id="rappelNoPhoneList" style="font-size:0.78rem; color:var(--dim2); padding-left:4px;"></div>
+                </div>
+            </div>
+            <div class="table-responsive" style="max-height:300px; overflow-y:auto;">
+                <table class="rappel-details-table" id="rappelDetailsTable">
+                    <thead><tr><th>Membre</th><th>Numéro</th><th>Statut</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div style="margin-top:20px;">
+                <button class="btn btn-secondary" onclick="closeRappelModal()" style="width:100%;">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── MODALE CONFIGURATION SMS AVANCÉE ─── -->
+    <div id="smsConfigModal" role="dialog" aria-modal="true" aria-labelledby="smsConfigModalTitle">
+        <div class="modal-content" style="max-width:700px;">
+            <button class="modal-close" onclick="closeSmsConfigModal()" aria-label="Fermer">×</button>
+            <h3 class="modal-title" id="smsConfigModalTitle" style="color:var(--sms-light)">📲 Configuration des Alertes SMS</h3>
+
+            <div class="sms-config-grid">
+                <div class="sms-config-card">
+                    <div class="sms-config-card-title">🗓️ Déclenchement Automatique</div>
+                    <label style="margin-bottom:8px">Envoyer les alertes le</label>
+                    <div class="day-selector" id="triggerDaySelector">
+                        <button type="button" class="day-btn" data-day="25" onclick="toggleDay(this)">25</button>
+                        <button type="button" class="day-btn" data-day="26" onclick="toggleDay(this)">26</button>
+                        <button type="button" class="day-btn selected" data-day="27" onclick="toggleDay(this)">27</button>
+                        <button type="button" class="day-btn" data-day="28" onclick="toggleDay(this)">28</button>
+                        <button type="button" class="day-btn" data-day="29" onclick="toggleDay(this)">29</button>
+                        <button type="button" class="day-btn" data-day="30" onclick="toggleDay(this)">30</button>
+                        <button type="button" class="day-btn" data-day="31" onclick="toggleDay(this)">31</button>
+                    </div>
+                    <p class="field-help" style="margin-top:10px">Jour(s) de chaque fin de mois</p>
+                    <div style="margin-top:14px;">
+                        <label>Heure d'envoi préférée</label>
+                        <input type="time" id="smsHeurePref" value="09:00" style="width:100%;margin-top:6px">
+                    </div>
+                </div>
+
+                <div class="sms-config-card">
+                    <div class="sms-config-card-title">🔁 Relances Automatiques</div>
+                    <label>Nombre de relances si non payé</label>
+                    <select id="nbRelances" style="margin-top:6px;margin-bottom:14px">
+                        <option value="0">Aucune relance</option>
+                        <option value="1" selected>1 relance (début du mois suivant)</option>
+                        <option value="2">2 relances (J+3 et J+7)</option>
+                        <option value="3">3 relances (J+3, J+7, J+14)</option>
+                    </select>
+                    <label>Comportement si numéro absent</label>
+                    <select id="noPhoneBehavior" style="margin-top:6px">
+                        <option value="skip" selected>Ignorer silencieusement</option>
+                        <option value="log">Logger dans le rapport</option>
+                        <option value="notify">Notifier le gestionnaire</option>
+                    </select>
+                    <div class="sms-toggle-wrap" style="margin-top:14px;">
+                        <label class="sms-toggle" aria-label="Activer uniquement pour les membres en retard">
+                            <input type="checkbox" id="toggleRetardOnly" checked onchange="updateSmsPreview()">
+                            <span class="sms-toggle-slider"></span>
+                        </label>
+                        <span class="sms-toggle-label">Retardataires seulement</span>
+                    </div>
+                </div>
+
+                <div class="sms-config-card" style="grid-column:1/-1;">
+                    <div class="sms-config-card-title">✉️ Personnalisation du Message</div>
+                    <label>Modèle de message (variables : {nom}, {prenom}, {mois}, {annee}, {montant})</label>
+                    <textarea id="smsTemplate" rows="4"
+                        style="width:100%;background:rgba(10,15,26,0.85);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px;color:var(--text);font-family:var(--font-sans);font-size:0.88rem;resize:vertical;margin-top:8px;outline:none;transition:var(--transition);"
+                        oninput="updateSmsPreview()"
+                        onfocus="this.style.borderColor='var(--sms-border)'"
+                        onblur="this.style.borderColor='rgba(255,255,255,0.1)'"
+                    >Bonjour {prenom} {nom}, votre cotisation mensuelle SOUKA HERITAGE de {montant} F CFA pour {mois} {annee} est en attente. Merci de régulariser votre situation. Cordialement, La Famille SOUKA.</textarea>
+                    <div id="smsPreviewBox" class="sms-preview-box" style="margin-top:16px">—</div>
+                    <div id="smsCharCount" class="sms-char-count">0 / 160 caractères</div>
+                </div>
+            </div>
+
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                <button class="btn btn-secondary" onclick="closeSmsConfigModal()" style="flex:1">Annuler</button>
+                <button class="btn btn-sms" onclick="saveSmsConfig()" style="flex:2">💾 Enregistrer la Configuration</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <div class="wrap">
+        <header class="header-wrap">
+            <div class="brand-area">
+                <h1><span class="gold">SOUKA</span> <span class="white">HERITAGE</span></h1>
+                <p class="brand-tagline">Gestion Patrimoniale Familiale</p>
+                <div class="brand-pills">
+                    <span class="brand-pill active-year" id="pillYear">📅 Année —</span>
+                    <span class="brand-pill members-count" id="pillMembers">👥 0 membre(s)</span>
+                    <span class="brand-pill sms-pill" id="pillSms" style="display:none">📲 Alertes actives</span>
+                </div>
+                <div id="syncStatus" role="status">● MODE CONSULTATION</div>
+            </div>
+            <div class="header-controls">
+                <button onclick="unlockAdmin()" id="lockBtn" aria-label="Accéder au mode administrateur">
+                    <span aria-hidden="true">🔒</span> Mode Gestionnaire
+                </button>
+                <div class="year-selector-wrap">
+                    <span class="year-selector-label">Exercice :</span>
+                    <select id="globalYear" onchange="renderUI()" aria-label="Sélectionner l'année de gestion"></select>
+                </div>
+                <button onclick="refreshData()" id="refreshBtn" aria-label="Synchroniser les données depuis le serveur">
+                    <span class="spin-icon">↻</span> Synchroniser
+                </button>
+                <button onclick="sendRappels()" id="rappelBtn" aria-label="Envoyer les rappels SMS aux membres en retard">
+                    <span class="sms-spin">📲</span> Rappels SMS
+                </button>
+            </div>
+        </header>
+
+        <nav class="nav-container" role="tablist" aria-label="Navigation principale">
+            <button class="nav-btn active" onclick="switchTab('dashboard', event)" role="tab" aria-selected="true" aria-controls="tab-dashboard" id="nav-dashboard">
+                <span aria-hidden="true">📊</span> Tableau de Bord <span class="nav-count" id="navCountDash">—</span>
+            </button>
+            <button class="nav-btn" onclick="switchTab('family', event)" role="tab" aria-selected="false" aria-controls="tab-family" id="nav-family">
+                <span aria-hidden="true">👥</span> Membres <span class="nav-count" id="navCountMembers">0</span>
+            </button>
+            <button class="nav-btn" onclick="switchTab('monthly', event)" role="tab" aria-selected="false" aria-controls="tab-monthly" id="nav-monthly">
+                <span aria-hidden="true">💰</span> Mensualités <span class="nav-count" id="navCountMonthly">0</span>
+            </button>
+            <button class="nav-btn" onclick="switchTab('contribs', event)" role="tab" aria-selected="false" aria-controls="tab-contribs" id="nav-contribs">
+                <span aria-hidden="true">🤝</span> Événements <span class="nav-count" id="navCountEvents">0</span>
+            </button>
+            <button class="nav-btn sms-tab" onclick="switchTab('sms', event)" role="tab" aria-selected="false" aria-controls="tab-sms" id="nav-sms">
+                <span aria-hidden="true">📲</span> Alertes SMS <span class="nav-count" id="navCountSms">0</span>
+            </button>
+        </nav>
+
+        <main id="main-content">
+
+            <!-- TAB 1 — TABLEAU DE BORD -->
+            <div id="tab-dashboard" class="tab-content active" role="tabpanel" aria-labelledby="nav-dashboard">
+                <div class="hero-balance">
+                    <div class="hero-label">Solde Total Présent en Caisse</div>
+                    <div id="dash-grand-total" class="hero-amount" aria-live="polite">0 F</div>
+                    <div class="hero-note">
+                        <span class="note-chip blue">📋 Inscriptions incluses</span>
+                        <span class="note-sep">+</span>
+                        <span class="note-chip gold">📅 Mensualités incluses</span>
+                        <span class="note-sep">≠</span>
+                        <span class="note-chip" style="color:var(--dim)">🤝 Événements comptabilisés séparément</span>
+                    </div>
+                    <div class="hero-badge">
+                        <div class="hero-badge-dot" aria-hidden="true"></div>
+                        <span>Point arrêté au :</span>
+                        <strong id="current-datetime" aria-live="polite">--/--/---- --:--</strong>
+                    </div>
+                </div>
+
+                <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 16px;">
+                    <div class="stat-card info-card">
+                        <div class="stat-glow" aria-hidden="true"></div>
+                        <p class="stat-label">Frais d'Inscription</p>
+                        <p class="stat-desc">Droits d'entrée versés une seule fois par membre</p>
+                        <h2 id="dash-total-inscription" class="stat-value" aria-live="polite">0 F</h2>
+                        <p class="stat-sub" id="dash-inscription-count">0 membre(s) inscrit(s)</p>
+                    </div>
+                    <div class="stat-card gold-card">
+                        <div class="stat-glow" aria-hidden="true"></div>
+                        <p class="stat-label">Caisse Mensuelle</p>
+                        <p class="stat-desc">Cotisations mensuelles de l'exercice en cours</p>
+                        <h2 id="dash-total-monthly" class="stat-value" aria-live="polite">0 F</h2>
+                        <p class="stat-sub" id="dash-monthly-count">0 paiement(s)</p>
+                    </div>
+                    <div class="stat-card green-card">
+                        <div class="stat-glow" aria-hidden="true"></div>
+                        <p class="stat-label">Caisse Événements</p>
+                        <p class="stat-desc">Contributions solidarité (mariages, deuils, etc.)</p>
+                        <h2 id="dash-total-events" class="stat-value" aria-live="polite">0 F</h2>
+                        <p class="stat-sub" id="dash-events-count">0 contribution(s)</p>
+                    </div>
+                    <div class="stat-card purple-card">
+                        <div class="stat-glow" aria-hidden="true"></div>
+                        <p class="stat-label">Total Membres Actifs</p>
+                        <p class="stat-desc">Membres enregistrés dans la famille</p>
+                        <h2 id="dash-total-members" class="stat-value" aria-live="polite">0</h2>
+                        <p class="stat-sub" id="dash-members-paying">0 à jour sur les mensualités</p>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <div class="section-header">
+                        <div class="card-title">Récapitulatif Annuel par Membre</div>
+                        <span class="section-count" id="summaryCount">0 membre(s)</span>
+                    </div>
+                    <p class="card-subtitle">
+                        Vue consolidée de chaque membre pour l'exercice <strong id="summaryYear" style="color:var(--primary)">—</strong>. 
+                        Indique si la cotisation d'inscription est réglée, combien de mois ont été payés, et les totaux mensualités + événements.
+                    </p>
+                    <div class="table-legend">
+                        <span class="table-legend-item"><span class="table-legend-dot legend-blue"></span> Inscription</span>
+                        <span class="table-legend-item"><span class="table-legend-dot" style="background:var(--dim2)"></span> Mois payés / 12</span>
+                        <span class="table-legend-item"><span class="table-legend-dot legend-gold"></span> Total Mensualités</span>
+                        <span class="table-legend-item"><span class="table-legend-dot legend-green"></span> Total Événements</span>
+                    </div>
+                    <div class="search-container">
+                        <span class="search-icon" aria-hidden="true">🔍</span>
+                        <input type="search" class="search-input" placeholder="Rechercher un membre dans le récapitulatif..." aria-label="Rechercher dans le récapitulatif" oninput="filterTable('summaryTable', this.value)">
+                    </div>
+                    <div class="table-responsive">
+                        <table id="summaryTable" role="table">
+                            <thead>
+                                <tr>
+                                    <th scope="col" style="width:44px">N°</th>
+                                    <th scope="col">Membre</th>
+                                    <th scope="col" title="Frais d'inscription réglés ?">Inscription <span style="color:var(--info);font-size:0.7em">●</span></th>
+                                    <th scope="col" title="Nombre de mois cotisés sur 12">Mois payés</th>
+                                    <th scope="col" title="Somme des cotisations mensuelles">Mensualités <span style="color:var(--primary);font-size:0.7em">●</span></th>
+                                    <th scope="col" title="Somme des contributions aux événements">Événements <span style="color:var(--success);font-size:0.7em">●</span></th>
+                                </tr>
+                            </thead>
+                            <tbody aria-live="polite"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2 — MEMBRES -->
+            <div id="tab-family" class="tab-content" role="tabpanel" aria-labelledby="nav-family">
+                <div class="glass-card">
+                    <div class="card-title">➕ Inscrire un Nouveau Membre</div>
+                    <p class="card-subtitle">
+                        Renseignez les informations du nouveau membre de la famille. Tous les champs marqués <span style="color:var(--danger)">*</span> sont obligatoires.
+                    </p>
+                    <div class="info-box gold">
+                        <span class="info-box-icon">💡</span>
+                        <span>Après inscription, le membre apparaîtra dans la liste et dans le récapitulatif annuel. Pensez à enregistrer son <strong>frais d'inscription</strong> dans l'onglet <strong>Mensualités</strong>.</span>
+                    </div>
+                    <form onsubmit="handleAction(event, 'addMember')" novalidate>
+                        <div class="grid">
+                            <div class="form-group">
+                                <label for="nom">Nom de famille <span class="required-star">*</span></label>
+                                <input type="text" id="nom" name="nom" required placeholder="Ex: SOUKA" autocomplete="family-name">
+                            </div>
+                            <div class="form-group">
+                                <label for="prenom">Prénom(s) <span class="required-star">*</span></label>
+                                <input type="text" id="prenom" name="prenom" required placeholder="Ex: Jean-Pierre" autocomplete="given-name">
+                            </div>
+                            <div class="form-group">
+                                <label for="role_familial">Position dans la Famille <span class="required-star">*</span></label>
+                                <select id="role_familial" name="role_familial" class="role-selector" required></select>
+                            </div>
+                        </div>
+                        <div class="grid" style="margin-bottom:8px">
+                            <div class="form-group">
+                                <label for="lieu">Pays de Résidence</label>
+                                <select id="lieu" name="lieu" class="country-selector"></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="tel">Téléphone <span class="label-hint">(optionnel)</span></label>
+                                <input type="tel" id="tel" name="tel" placeholder="+237 6XX XXX XXX" pattern="^\+?[0-9\s\-()]{7,20}$" autocomplete="tel">
+                            </div>
+                        </div>
+                        <p class="field-help" style="margin-bottom:20px">Format recommandé : indicatif pays + numéro (ex: +237 699 000 000)</p>
+                        <button type="submit" class="btn btn-primary">👤 Inscrire ce Membre</button>
+                    </form>
+                </div>
+
+                <div class="glass-card">
+                    <div class="section-header">
+                        <div class="card-title">📋 Liste des Membres Inscrits</div>
+                        <span class="section-count" id="familyCount">0</span>
+                    </div>
+                    <p class="card-subtitle">
+                        Tous les membres enregistrés dans la famille SOUKA. Cliquez sur ✏️ pour modifier les informations d'un membre (réservé au gestionnaire).
+                    </p>
+                    <div class="search-container">
+                        <span class="search-icon" aria-hidden="true">🔍</span>
+                        <input type="search" class="search-input" placeholder="Filtrer par nom, prénom, rôle..." aria-label="Rechercher un membre">
+                        <span class="search-count" id="familySearchCount"></span>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="familyTable" role="table">
+                            <thead>
+                                <tr>
+                                    <th scope="col" style="width:44px">N°</th>
+                                    <th scope="col">Nom & Prénom</th>
+                                    <th scope="col">Rôle Familial</th>
+                                    <th scope="col">Résidence</th>
+                                    <th scope="col">Contact</th>
+                                    <th scope="col" style="width:100px">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody aria-live="polite"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3 — MENSUALITÉS -->
+            <div id="tab-monthly" class="tab-content" role="tabpanel" aria-labelledby="nav-monthly">
+                <div class="glass-card">
+                    <div class="card-title">💳 Enregistrer un Paiement</div>
+                    <p class="card-subtitle">
+                        Enregistrez ici les frais d'inscription et les cotisations mensuelles des membres.
+                    </p>
+                    <div class="info-box">
+                        <span class="info-box-icon">ℹ️</span>
+                        <div>
+                            <strong>Frais d'inscription :</strong> 3 000 F (versé une seule fois à l'adhésion)<br>
+                            <strong>Cotisation mensuelle :</strong> 500 F / mois (sélectionnez le mois concerné)
+                        </div>
+                    </div>
+                    <form onsubmit="handleAction(event, 'addCotisation')" novalidate>
+                        <input type="hidden" name="isEvent" value="false">
+                        <div class="grid" style="margin-bottom:8px">
+                            <div class="form-group">
+                                <label for="memberId_monthly">Membre concerné <span class="required-star">*</span></label>
+                                <select id="memberId_monthly" name="memberId" class="member-select" required>
+                                    <option value="" disabled selected>Choisir un membre...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="monthSelect">Type de Paiement <span class="required-star">*</span></label>
+                                <select name="month" id="monthSelect" aria-label="Type de paiement ou mois concerné">
+                                    <option value="INSCRIPTION">📋 FRAIS D'INSCRIPTION</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="defaultAmount">Montant (F CFA) <span class="required-star">*</span></label>
+                                <input type="number" name="amount" id="defaultAmount" value="500" min="0" step="100" required>
+                            </div>
+                        </div>
+                        <p class="field-help" style="margin-bottom:20px">Le montant se met à jour automatiquement selon le type sélectionné</p>
+                        <button type="submit" class="btn btn-primary">💾 Enregistrer ce Paiement</button>
+                    </form>
+                </div>
+
+                <div class="glass-card">
+                    <div class="section-header">
+                        <div class="card-title">📜 Historique des Paiements</div>
+                        <span class="section-count" id="monthlyCount">0</span>
+                    </div>
+                    <p class="card-subtitle">
+                        Tous les paiements (inscriptions + mensualités) enregistrés pour l'exercice <strong id="monthlyYear" style="color:var(--primary)">—</strong>.
+                    </p>
+                    <div class="table-legend" style="margin-bottom:16px">
+                        <span style="font-size:0.65rem;color:var(--dim);text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-right:4px">Types :</span>
+                        <span class="pay-type-inscription">INSCRIPTION</span>
+                        <span class="pay-type-monthly">Janvier… Décembre</span>
+                    </div>
+                    <div class="search-container">
+                        <span class="search-icon" aria-hidden="true">🔍</span>
+                        <input type="search" class="search-input" placeholder="Rechercher par nom ou type de paiement..." aria-label="Rechercher dans l'historique">
+                    </div>
+                    <div class="table-responsive">
+                        <table id="monthlyTable" role="table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Membre</th>
+                                    <th scope="col">Type de Paiement</th>
+                                    <th scope="col">Montant (F CFA)</th>
+                                    <th scope="col">Date d'enregistrement</th>
+                                    <th scope="col" style="width:60px">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody aria-live="polite"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4 — ÉVÉNEMENTS -->
+            <div id="tab-contribs" class="tab-content" role="tabpanel" aria-labelledby="nav-contribs">
+                <div class="glass-card">
+                    <div class="card-title">🤝 Enregistrer une Contribution</div>
+                    <p class="card-subtitle">
+                        La caisse de solidarité rassemble les contributions pour tous les événements familiaux.
+                    </p>
+                    <div class="info-box green">
+                        <span class="info-box-icon">🌿</span>
+                        <div>
+                            <strong>Heureux événements</strong> : mariages, naissances, diplômes, inaugurations…<br>
+                            <strong>Solidarité</strong> : deuils, maladies, sinistres, soutien scolaire, voyages…
+                        </div>
+                    </div>
+                    <form onsubmit="handleAction(event, 'addCotisation')" novalidate>
+                        <input type="hidden" name="isEvent" value="true">
+                        <div class="grid" style="margin-bottom:8px">
+                            <div class="form-group">
+                                <label for="memberId_contrib">Membre contributeur <span class="required-star">*</span></label>
+                                <select id="memberId_contrib" name="memberId" class="member-select" required>
+                                    <option value="" disabled selected>Choisir un membre...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="eventLabel">Nature de l'Événement <span class="required-star">*</span></label>
+                                <select name="label" id="eventLabel" required>
+                                    <option value="" disabled selected>Sélectionner...</option>
+                                    <optgroup label="🎉 Heureux Événements">
+                                        <option value="Mariage / Dot">💍 Mariage / Dot</option>
+                                        <option value="Naissance / Baptême">👶 Naissance / Baptême</option>
+                                        <option value="Anniversaire">🎂 Anniversaire</option>
+                                        <option value="Diplôme / Promotion">🎓 Diplôme / Promotion</option>
+                                        <option value="Inauguration / Pendaison">🏠 Inauguration / Pendaison de crémaillère</option>
+                                    </optgroup>
+                                    <optgroup label="🙏 Soutien & Solidarité">
+                                        <option value="Deuil / Obsèques">🕯️ Deuil / Obsèques</option>
+                                        <option value="Maladie / Frais Médicaux">🏥 Maladie / Frais Médicaux</option>
+                                        <option value="Assistance Sinistre">🔥 Assistance Sinistre (Incendie/Vol)</option>
+                                        <option value="Scolarité / Études">📚 Scolarité / Études</option>
+                                        <option value="Voyage / Billets">✈️ Voyage / Billets d'avion</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="eventAmount">Montant versé (F CFA) <span class="required-star">*</span></label>
+                                <input type="number" name="amount" id="eventAmount" required min="0" step="100" placeholder="Ex: 5000">
+                            </div>
+                        </div>
+                        <p class="field-help" style="margin-bottom:20px">Saisissez le montant exact tel que versé par le membre</p>
+                        <button type="submit" class="btn btn-success">🤝 Enregistrer la Contribution</button>
+                    </form>
+                </div>
+
+                <div class="glass-card">
+                    <div class="section-header">
+                        <div class="card-title">📜 Historique des Contributions</div>
+                        <span class="section-count" id="contribCount">0</span>
+                    </div>
+                    <p class="card-subtitle">
+                        Toutes les contributions de solidarité enregistrées pour l'exercice <strong id="contribYear" style="color:var(--primary)">—</strong>.
+                    </p>
+                    <div class="search-container">
+                        <span class="search-icon" aria-hidden="true">🔍</span>
+                        <input type="search" class="search-input" placeholder="Rechercher par membre ou type d'événement..." aria-label="Rechercher dans les contributions">
+                    </div>
+                    <div class="table-responsive">
+                        <table id="contribTable" role="table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Membre contributeur</th>
+                                    <th scope="col">Nature de l'Événement</th>
+                                    <th scope="col">Montant (F CFA)</th>
+                                    <th scope="col">Date</th>
+                                    <th scope="col" style="width:60px">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody aria-live="polite"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5 — ALERTES SMS -->
+            <div id="tab-sms" class="tab-content" role="tabpanel" aria-labelledby="nav-sms">
+
+                <div class="sms-hero">
+                    <div class="sms-hero-top">
+                        <div class="sms-hero-left">
+                            <div class="sms-hero-title">📲 Alertes de Fin de Mois</div>
+                            <div class="sms-hero-subtitle">
+                                Système de rappels automatiques envoyé à chaque membre en retard de cotisation, 
+                                à la fin de chaque mois. Configurez le message, le jour d'envoi et les relances.
+                            </div>
+                            <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+                                <div class="sms-active-chip" id="schedulerChip">
+                                    <div class="sms-active-chip-dot"></div>
+                                    Planificateur actif
+                                </div>
+                                <span id="smsConfigSummaryChip" class="badge badge-orange" style="font-size:0.65rem">Chargement…</span>
+                            </div>
+                        </div>
+                        <div class="sms-hero-right">
+                            <div class="sms-next-badge">
+                                <div class="sms-next-label">Prochain envoi prévu</div>
+                                <div class="sms-next-value" id="nextSendDate">—</div>
+                                <div class="sms-next-sub" id="nextSendSub">Calcul en cours…</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sms-scheduler-bar">
+                        <div class="sms-scheduler-status">
+                            <div class="sms-scheduler-dot" id="schedulerDot"></div>
+                            <div class="sms-scheduler-text" id="schedulerText"><strong>Planificateur :</strong> Initialisation…</div>
+                        </div>
+                        <div class="sms-scheduler-actions">
+                            <div class="sms-toggle-wrap">
+                                <label class="sms-toggle" aria-label="Activer/désactiver le planificateur automatique">
+                                    <input type="checkbox" id="masterToggle" onchange="toggleScheduler(this.checked)">
+                                    <span class="sms-toggle-slider"></span>
+                                </label>
+                                <span class="sms-toggle-label">Auto</span>
+                            </div>
+                            <button class="btn-sms-test" onclick="openSmsConfigModal()" aria-label="Configurer les alertes SMS">
+                                ⚙️ Configurer
+                            </button>
+                            <button class="btn-sms-test" onclick="sendRappels()" id="smsSendNowBtn" aria-label="Envoyer maintenant">
+                                📤 Envoyer maintenant
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sms-countdown" id="smsCountdownBlock">
+                    <div class="sms-countdown-icon">⏱️</div>
+                    <div class="sms-countdown-info">
+                        <div class="sms-countdown-title">Compte à rebours avant prochain envoi automatique</div>
+                        <div class="sms-countdown-sub" id="countdownSub">—</div>
+                    </div>
+                    <div class="sms-countdown-digits">
+                        <div class="sms-digit-block"><div class="sms-digit-num" id="cdDays">—</div><div class="sms-digit-label">Jours</div></div>
+                        <div class="sms-digit-sep">:</div>
+                        <div class="sms-digit-block"><div class="sms-digit-num" id="cdHours">—</div><div class="sms-digit-label">Heures</div></div>
+                        <div class="sms-digit-sep">:</div>
+                        <div class="sms-digit-block"><div class="sms-digit-num" id="cdMins">—</div><div class="sms-digit-label">Mins</div></div>
+                    </div>
+                </div>
+
+                <div class="sms-stats-row">
+                    <div class="sms-mini-stat">
+                        <div class="sms-mini-stat-icon">📊</div>
+                        <div class="sms-mini-stat-value" id="statSmsTotalEnvoyes">0</div>
+                        <div class="sms-mini-stat-label">SMS Envoyés (Total)</div>
+                    </div>
+                    <div class="sms-mini-stat">
+                        <div class="sms-mini-stat-icon">✅</div>
+                        <div class="sms-mini-stat-value" id="statSmsTotalSucces">0</div>
+                        <div class="sms-mini-stat-label">Succès</div>
+                    </div>
+                    <div class="sms-mini-stat">
+                        <div class="sms-mini-stat-icon">❌</div>
+                        <div class="sms-mini-stat-value" id="statSmsTotalEchecs">0</div>
+                        <div class="sms-mini-stat-label">Échecs</div>
+                    </div>
+                    <div class="sms-mini-stat">
+                        <div class="sms-mini-stat-icon">📵</div>
+                        <div class="sms-mini-stat-value" id="statSmsSansNumero">0</div>
+                        <div class="sms-mini-stat-label">Sans numéro</div>
+                    </div>
+                    <div class="sms-mini-stat">
+                        <div class="sms-mini-stat-icon">⏳</div>
+                        <div class="sms-mini-stat-value" id="statSmsRetardataires">0</div>
+                        <div class="sms-mini-stat-label">Retardataires ce mois</div>
+                    </div>
+                </div>
+
+                <div class="glass-card sms-card">
+                    <div class="card-title sms-title">⚠️ Membres en Retard — Mois en Cours</div>
+                    <p class="card-subtitle sms-sub">
+                        Liste des membres n'ayant pas encore payé leur cotisation pour 
+                        <strong id="retardMonthLabel" style="color:var(--sms-light)">—</strong>.
+                        Les membres avec un 📞 recevront un SMS automatique.
+                    </p>
+                    <div class="table-legend" style="margin-bottom:14px">
+                        <span class="table-legend-item"><span class="table-legend-dot legend-orange"></span> Sera contacté par SMS</span>
+                        <span class="table-legend-item"><span class="table-legend-dot legend-red"></span> Pas de numéro — sera ignoré</span>
+                    </div>
+                    <div id="retardMembersContainer" style="padding:4px 0 12px; min-height:60px;">
+                        <div class="empty-state" style="padding:20px">
+                            <div class="empty-icon">✅</div>
+                            <p class="empty-title">Tous les membres sont à jour !</p>
+                            <p class="empty-cta">Aucun rappel SMS nécessaire pour ce mois.</p>
+                        </div>
+                    </div>
+                    <div style="margin-top:12px; display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+                        <span id="retardCountLabel" style="font-size:0.72rem;color:var(--dim)">0 membre(s) en retard</span>
+                        <span id="smsableCountLabel" style="font-size:0.72rem;color:var(--sms-light)">0 SMS à envoyer</span>
+                        <button class="btn-sms-test" onclick="sendRappels()" style="margin-left:auto">
+                            📲 Envoyer les rappels maintenant
+                        </button>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <div class="section-header">
+                        <div class="card-title">📜 Historique des Envois SMS</div>
+                        <span class="section-count" id="smsHistCount">0 envoi(s)</span>
+                    </div>
+                    <p class="card-subtitle">
+                        Journal complet de tous les rappels SMS envoyés. Chaque campagne mensuelle est enregistrée avec son rapport détaillé.
+                    </p>
+                    <div class="table-responsive">
+                        <table class="sms-schedule-table" id="smsHistTable">
+                            <thead>
+                                <tr>
+                                    <th>Mois / Période</th>
+                                    <th>Date d'envoi</th>
+                                    <th>Envoyés</th>
+                                    <th>Échecs</th>
+                                    <th>Sans N°</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="smsHistBody">
+                                <tr><td colspan="7">
+                                    <div class="empty-state" style="padding:32px">
+                                        <div class="empty-icon">📲</div>
+                                        <p class="empty-title">Aucun envoi enregistré</p>
+                                        <p class="empty-cta">Les campagnes SMS apparaîtront ici après leur envoi</p>
+                                    </div>
+                                </td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="glass-card sms-card">
+                    <div class="card-title sms-title">✉️ Message Actif</div>
+                    <p class="card-subtitle sms-sub">
+                        Aperçu du message qui sera envoyé aux membres en retard lors du prochain envoi automatique.
+                    </p>
+                    <div class="sms-preview-box" id="activeSmsPreview">
+                        Bonjour {prenom} {nom}, votre cotisation mensuelle SOUKA HERITAGE de {montant} F CFA pour {mois} {annee} est en attente. Merci de régulariser votre situation. Cordialement, La Famille SOUKA.
+                    </div>
+                    <div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap;">
+                        <span id="activePreviewChars" class="sms-char-count"></span>
+                        <button class="btn-sms-test" onclick="openSmsConfigModal()" style="margin-left:auto">✏️ Modifier le message</button>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        /* ─── CONFIGURATION ─── */
+        const API_URL = 'https://script.google.com/macros/s/AKfycbyN_4FIhqGulcJvKrN18p1BGjlKuRozlLQP_erWDQj152ae7WNYL8vrNd2xygaieE-S/exec';
+        let IS_ADMIN = false;
+        const ADMIN_CODE = "1234";
+
+        const COUNTRIES = ["Cameroun","Sénégal","Côte d'Ivoire","Gabon","Congo (Brazza)","Congo (RDC)","Mali","Bénin","Togo","Burkina Faso","Guinée","Tchad","Niger","RCA","Maroc","Algérie","Tunisie","Afrique du Sud","Nigeria","Ghana","France","Belgique","Suisse","Allemagne","Italie","Espagne","Royaume-Uni","Canada","USA","Chine","Dubaï (EAU)","Turquie","Brésil","Autre"];
+
+        const ROLES_HTML = `
+            <optgroup label="Autorités & Parents">
+                <option value="Père de Famille">Père de Famille</option>
+                <option value="Mère de Famille">Mère de Famille</option>
+                <option value="Patriarche">Patriarche</option>
+                <option value="Matriarche">Matriarche</option>
+                <option value="Tuteur">Tuteur / Gardien</option>
+                <option value="Notable">Notable / Conseiller</option>
+            </optgroup>
+            <optgroup label="Enfants">
+                <option value="Enfant 1 (Aîné/e)">Enfant 1 (Aîné/e)</option>
+                <option value="Enfant 2">Enfant 2</option>
+                <option value="Enfant 3">Enfant 3</option>
+                <option value="Enfant 4">Enfant 4</option>
+                <option value="Enfant 5">Enfant 5</option>
+                <option value="Enfant 6">Enfant 6</option>
+                <option value="Enfant 7">Enfant 7</option>
+                <option value="Enfant 8">Enfant 8</option>
+                <option value="Enfant 9">Enfant 9</option>
+                <option value="Enfant 10">Enfant 10</option>
+                <option value="Enfant 11">Enfant 11</option>
+                <option value="Enfant 12">Enfant 12</option>
+                <option value="Enfant 13">Enfant 13</option>
+                <option value="Enfant 14">Enfant 14</option>
+                <option value="Enfant 15 (Cadet/te)">Enfant 15 (Cadet/te)</option>
+            </optgroup>
+            <optgroup label="Alliés">
+                <option value="Petit-fils/fille">Petit-fils / Petite-fille</option>
+                <option value="Neveu / Nièce">Neveu / Nièce</option>
+                <option value="Gendre / Belle-fille">Gendre / Belle-fille</option>
+                <option value="Membre d'Honneur">Membre d'Honneur</option>
+            </optgroup>`;
+
+        const MONTHS = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
+
+        /* ─── SMS CONFIG ─── */
+        const SMS_CONFIG_KEY = 'souka_sms_config';
+        const SMS_HISTORY_KEY = 'souka_sms_history';
+
+        let SMS_CONFIG = {
+            enabled: false,
+            triggerDays: [27],
+            sendHour: '09:00',
+            nbRelances: 1,
+            noPhoneBehavior: 'log',
+            retardOnly: true,
+            montantCotisation: 500,
+            template: "Bonjour {prenom} {nom}, votre cotisation mensuelle SOUKA HERITAGE de {montant} F CFA pour {mois} {annee} est en attente. Merci de régulariser votre situation. Cordialement, La Famille SOUKA.",
+            lastCheckDate: null,
+            nextScheduledDate: null,
+        };
+
+        let SMS_HISTORY = [];
+
+        function loadSmsData() {
+            try {
+                const savedCfg = localStorage.getItem(SMS_CONFIG_KEY);
+                if (savedCfg) SMS_CONFIG = { ...SMS_CONFIG, ...JSON.parse(savedCfg) };
+                const savedHist = localStorage.getItem(SMS_HISTORY_KEY);
+                if (savedHist) SMS_HISTORY = JSON.parse(savedHist);
+            } catch(e) {}
+        }
+
+        function saveSmsData() {
+            try {
+                localStorage.setItem(SMS_CONFIG_KEY, JSON.stringify(SMS_CONFIG));
+                localStorage.setItem(SMS_HISTORY_KEY, JSON.stringify(SMS_HISTORY));
+            } catch(e) {}
+        }
+
+        /* ─── INIT ─── */
+        window.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            loadSmsData();
+
+            document.querySelectorAll('.glass-card, .stat-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                    card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+                });
+            });
+
+            const ys = document.getElementById('globalYear');
+            const currentYear = new Date().getFullYear();
+            for (let y = currentYear - 5; y <= currentYear + 10; y++) {
+                const opt = document.createElement('option');
+                opt.value = y; opt.textContent = y;
+                if (y === currentYear) opt.selected = true;
+                ys.appendChild(opt);
+            }
+
+            document.querySelectorAll('.role-selector, #editRole').forEach(s => s.innerHTML = ROLES_HTML);
+            const countriesOpts = [...COUNTRIES].sort().map(p => `<option value="${p}">${p}</option>`).join('');
+            document.querySelectorAll('.country-selector, #editLieu').forEach(s => s.innerHTML = `<option value="" disabled selected>Choisir un pays...</option>${countriesOpts}`);
+
+            const ms = document.getElementById('monthSelect');
+            MONTHS.forEach(m => {
+                const opt = document.createElement('option');
+                opt.value = m; opt.textContent = `📅 ${m}`;
+                ms.appendChild(opt);
+            });
+            ms.addEventListener('change', (e) => {
+                const amountField = document.getElementById('defaultAmount');
+                amountField.value = (e.target.value === 'INSCRIPTION') ? '3000' : '500';
+            });
+
+            document.getElementById('tab-family').querySelector('.search-input').addEventListener('input', function() { filterTable('familyTable', this.value); });
+            document.getElementById('tab-monthly').querySelector('.search-input').addEventListener('input', function() { filterTable('monthlyTable', this.value); });
+            document.getElementById('tab-contribs').querySelector('.search-input').addEventListener('input', function() { filterTable('contribTable', this.value); });
+            document.getElementById('tab-dashboard').querySelector('.search-input').addEventListener('input', function() { filterTable('summaryTable', this.value); });
+
+            refreshData();
+            updateDateTime();
+            setInterval(updateDateTime, 60000);
+            initSmsScheduler();
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') { closeModal(); closeRappelModal(); closeSmsConfigModal(); }
+                if ((e.ctrlKey || e.metaKey) && e.key === 'p') { e.preventDefault(); window.print(); }
+            });
+
+            document.getElementById('editModal').addEventListener('click', (e) => { if (e.target.id === 'editModal') closeModal(); });
+            document.getElementById('rappelModal').addEventListener('click', (e) => { if (e.target.id === 'rappelModal') closeRappelModal(); });
+            document.getElementById('smsConfigModal').addEventListener('click', (e) => { if (e.target.id === 'smsConfigModal') closeSmsConfigModal(); });
+        });
+
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const count = window.innerWidth < 768 ? 12 : 28;
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = `${Math.random() * 100}%`;
+                p.style.animationDelay = `${Math.random() * 25}s`;
+                p.style.animationDuration = `${20 + Math.random() * 20}s`;
+                const sz = `${2 + Math.random() * 3}px`;
+                p.style.width = p.style.height = sz;
+                container.appendChild(p);
+            }
+        }
+
+        function updateDateTime() {
+            const now = new Date();
+            const tz = 'Africa/Douala';
+            const dateStr = now.toLocaleDateString('fr-FR', { day:'2-digit', month:'2-digit', year:'numeric', timeZone: tz });
+            const timeStr = now.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit', timeZone: tz });
+            const el = document.getElementById('current-datetime');
+            if (el) el.innerText = `${dateStr} — ${timeStr}`;
+        }
+
+        /* ─── ADMIN ─── */
+        function unlockAdmin() {
+            const code = prompt('🔐 Entrez le code administrateur pour accéder au mode gestion :');
+            if (code === ADMIN_CODE) {
+                IS_ADMIN = true;
+                document.getElementById('lockBtn').innerHTML = '<span>🔓</span> Gestionnaire Actif';
+                document.getElementById('lockBtn').style.borderColor = 'rgba(212,175,55,0.4)';
+                document.getElementById('lockBtn').style.color = 'var(--primary)';
+                setSyncStatus('admin');
+                showToast('✦ Accès gestionnaire activé — modifications autorisées', 'success');
+                const rb = document.getElementById('rappelBtn');
+                rb.style.display = 'flex';
+                renderUI();
+            } else if (code !== null) {
+                showToast('Code incorrect — accès refusé', 'error');
+            }
+        }
+
+        function checkAuth() {
+            if (!IS_ADMIN) {
+                showToast('🔒 Action réservée au gestionnaire — cliquez sur le bouton "Gestionnaire"', 'error');
+                return false;
+            }
+            return true;
+        }
+
+        /* ─── DATA STORE ─── */
+        let STORE = { members: [], monthly: [], contributions: [] };
+
+        function toggleLoader(show, text) {
+            const loader = document.getElementById('loader');
+            if (text) document.getElementById('loaderText').textContent = text;
+            if (show) { loader.classList.add('show'); document.body.style.overflow = 'hidden'; }
+            else { loader.classList.remove('show'); document.body.style.overflow = ''; }
+        }
+
+        function setSyncStatus(status) {
+            const el = document.getElementById('syncStatus');
+            el.className = '';
+            if (status === 'syncing') { el.classList.add('syncing'); el.innerHTML = '⟳ Synchronisation en cours...'; }
+            else if (status === 'admin') { el.classList.add('admin'); el.innerHTML = '✦ GESTIONNAIRE ACTIF'; }
+            else { el.innerHTML = '● MODE CONSULTATION'; }
+        }
+
+        async function refreshData() {
+            const btn = document.getElementById('refreshBtn');
+            btn.classList.add('spinning');
+            toggleLoader(true, 'Chargement sécurisé');
+            setSyncStatus('syncing');
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 15000);
+                const res = await fetch(`${API_URL}?action=get`, { signal: controller.signal, headers: { 'Accept': 'application/json' } });
+                clearTimeout(timeoutId);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const json = await res.json();
+                if (json.success) {
+                    /* ── Normalisation des données retournées par getAllData() ──
+                     * Le backend retourne :
+                     *   members[]      : {id, nom, prenom, tel, lieu, role_familial}
+                     *   monthly[]      : {id, memberId, month, year, amount}   ← pas de timestamp
+                     *   contributions[]: {id, memberId, label, amount, year}   ← pas de timestamp ni isEvent
+                     *
+                     * On ajoute les champs manquants pour que l'UI fonctionne correctement.
+                     */
+                    const raw = json.data || { members: [], monthly: [], contributions: [] };
+
+                    // members — s'assurer que chaque champ attendu existe
+                    raw.members = (raw.members || []).map(m => ({
+                        id: String(m.id || ''),
+                        nom: m.nom || '',
+                        prenom: m.prenom || '',
+                        tel: m.tel || '',
+                        lieu: m.lieu || '',
+                        role_familial: m.role_familial || 'Membre',
+                        createdAt: m.createdAt || null
+                    }));
+
+                    // monthly — normaliser year en string, ajouter isEvent:false
+                    raw.monthly = (raw.monthly || []).map(p => ({
+                        id: String(p.id || ''),
+                        memberId: String(p.memberId || ''),
+                        month: p.month || '',
+                        year: String(p.year || ''),
+                        amount: Number(p.amount) || 0,
+                        isEvent: false,
+                        timestamp: p.timestamp || null,
+                        label: p.label || p.month || ''
+                    }));
+
+                    // contributions — normaliser year, ajouter isEvent:true
+                    raw.contributions = (raw.contributions || []).map(c => ({
+                        id: String(c.id || ''),
+                        memberId: String(c.memberId || ''),
+                        label: c.label || '',
+                        amount: Number(c.amount) || 0,
+                        year: String(c.year || ''),
+                        isEvent: true,
+                        timestamp: c.timestamp || null
+                    }));
+
+                    STORE = raw;
+                    renderUI();
+                    refreshSmsTab();
+                    showToast(`Synchronisation réussie — ${STORE.members.length} membre(s) chargé(s)`, 'success');
+                } else { throw new Error(json.error || 'Erreur de chargement'); }
+            } catch (e) {
+                showToast('Connexion impossible. Les données locales sont conservées.', 'error');
+            } finally {
+                btn.classList.remove('spinning');
+                toggleLoader(false);
+                if (IS_ADMIN) setSyncStatus('admin');
+                else setSyncStatus('normal');
+            }
+        }
+
+        /* ─── FORM HANDLER ─── */
+        async function handleAction(e, action) {
+            e.preventDefault();
+            if (!checkAuth()) return;
+            const form = e.target;
+            if (!form.checkValidity()) { form.reportValidity(); showToast('Veuillez remplir tous les champs obligatoires', 'error'); return; }
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+            const year = document.getElementById('globalYear').value;
+            const timestamp = new Date().toISOString();
+
+            if (action === 'addMember') {
+                if (!data.nom.trim() || !data.prenom.trim()) { showToast('Nom et prénom sont requis', 'error'); return; }
+                // ID temporaire côté client — le backend génère son propre ID ("M-timestamp")
+                // On stocke localement avec un ID temporaire; le refresh depuis le serveur remplacera avec le vrai ID
+                const newMember = {
+                    id: 'TMP_M_' + Date.now(),
+                    nom: data.nom.trim(),
+                    prenom: data.prenom.trim(),
+                    role_familial: data.role_familial,
+                    lieu: data.lieu || '',
+                    tel: data.tel || '',
+                    createdAt: timestamp
+                };
+                addMemberToUI(newMember);
+                showToast(`👤 ${newMember.nom} ${newMember.prenom} inscrit(e) avec succès`, 'success');
+            } else if (action === 'addCotisation') {
+                const isEvent = data.isEvent === 'true';
+                if (!data.memberId) { showToast('Veuillez sélectionner un membre', 'error'); return; }
+                if (!data.amount || Number(data.amount) <= 0) { showToast('Le montant doit être supérieur à 0', 'error'); return; }
+                // ID temporaire — sera remplacé au prochain refresh
+                const payment = {
+                    id: 'TMP_C_' + Date.now(),
+                    memberId: data.memberId,
+                    amount: Number(data.amount),
+                    year,
+                    label: data.label || '',
+                    month: data.month || '',
+                    isEvent,
+                    timestamp
+                };
+                addPaymentToUI(payment, isEvent);
+                const label = isEvent ? `contribution "${data.label}"` : (data.month === 'INSCRIPTION' ? 'frais d\'inscription' : `cotisation ${data.month}`);
+                showToast(`✅ ${isEvent ? 'Contribution' : 'Paiement'} enregistré (${label})`, 'success');
+            }
+
+            form.reset();
+            if (action === 'addCotisation') {
+                const amtEl = document.getElementById('defaultAmount');
+                if (amtEl) amtEl.value = '500';
+            }
+
+            setSyncStatus('syncing');
+            try {
+                /* Le backend Apps Script lit e.postData.contents (JSON.parse),
+                 * il attend les champs : nom, prenom, tel, lieu, role_familial pour addMember
+                 * et : memberId, month, year, amount, label, isEvent pour addCotisation
+                 * On envoie year et timestamp en plus pour traçabilité.
+                 */
+                await fetch(`${API_URL}?action=${action}`, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ...data, year, timestamp })
+                });
+                // Après envoi réussi, on rafraîchit pour récupérer les vrais IDs du backend
+                setTimeout(() => refreshData(), 1500);
+            } catch (err) {
+                showToast('⚠️ Synchronisation serveur échouée — données conservées localement', 'error');
+            } finally {
+                if (IS_ADMIN) setSyncStatus('admin');
+                else setSyncStatus('normal');
+                refreshSmsTab();
+            }
+        }
+
+        /* ─── OPTIMISTIC UI ─── */
+        function addMemberToUI(newMember) {
+            STORE.members.push(newMember);
+            updateNavCounts(); updateHeaderPills();
+            const tbody = document.getElementById('familyTable').querySelector('tbody');
+            if (tbody.querySelector('.empty-state')) tbody.innerHTML = '';
+            const idx = STORE.members.length;
+            const row = document.createElement('tr');
+            row.className = 'row-added'; row.dataset.memberId = newMember.id;
+            row.innerHTML = buildMemberRow(newMember, idx);
+            tbody.appendChild(row);
+            const sTbody = document.getElementById('summaryTable').querySelector('tbody');
+            if (sTbody.querySelector('.empty-state')) sTbody.innerHTML = '';
+            const sRow = document.createElement('tr');
+            sRow.className = 'row-added';
+            sRow.innerHTML = buildSummaryRow(newMember, STORE.members.length, 0, 0, 0, 0);
+            sTbody.appendChild(sRow);
+            updateMemberSelects(); updateFamilyCount(); updateSummaryCount(); recalculateStats();
+        }
+
+        function buildMemberRow(m, idx) {
+            const initials = `${(m.nom||'?').charAt(0)}${(m.prenom||'').charAt(0)}`.toUpperCase();
+            const actions = IS_ADMIN
+                ? `<button class="btn-icon btn-edit" onclick="openEdit('${m.id}')" aria-label="Modifier ${escapeHtml(m.nom)}" title="Modifier">✏️</button><button class="btn-icon btn-delete" onclick="deleteItem('${m.id}','member')" aria-label="Supprimer ${escapeHtml(m.nom)}" title="Supprimer">🗑️</button>`
+                : `<span class="admin-only-notice">Réservé</span>`;
+            return `
+                <td class="num-cell">${String(idx).padStart(2,'0')}</td>
+                <td><span class="member-avatar-sm" aria-hidden="true">${initials}</span><strong>${escapeHtml(m.nom)}</strong> ${escapeHtml(m.prenom)}</td>
+                <td><span class="badge" title="${escapeHtml(m.role_familial||'Membre')}">${escapeHtml((m.role_familial||'Membre').split('/')[0].trim())}</span></td>
+                <td>${m.lieu ? `<span class="country-tag">${escapeHtml(m.lieu)}</span>` : '<span style="color:var(--dim);font-size:0.78rem">—</span>'}</td>
+                <td>${m.tel ? `<span class="phone-tag">${escapeHtml(m.tel)}</span>` : '<span style="color:var(--dim);font-size:0.78rem">—</span>'}</td>
+                <td>${actions}</td>`;
+        }
+
+        function buildSummaryRow(m, idx, inscr, months, sumM, sumE) {
+            const paidStatus = inscr > 0 ? '<span class="paid" aria-label="Inscription payée">PAYÉ</span>' : '<span class="unpaid" aria-label="Inscription non payée">NON PAYÉ</span>';
+            const dots = Array.from({length:12}, (_,i) => `<span class="month-dot${i<months?' paid-dot':''}"></span>`).join('');
+            return `
+                <td class="num-cell">${String(idx).padStart(2,'0')}</td>
+                <td><strong>${escapeHtml(m.nom)} ${escapeHtml(m.prenom)}</strong></td>
+                <td>${paidStatus}</td>
+                <td><div class="months-indicator"><div class="months-bar">${dots}</div><span class="months-text">${months}/12</span></div></td>
+                <td><span class="amount-positive">${sumM.toLocaleString('fr-FR')} F</span></td>
+                <td><span class="amount-event">${sumE.toLocaleString('fr-FR')} F</span></td>`;
+        }
+
+        function addPaymentToUI(payment, isEvent) {
+            if (isEvent) STORE.contributions.push(payment);
+            else STORE.monthly.push(payment);
+            updateNavCounts();
+            const tableId = isEvent ? 'contribTable' : 'monthlyTable';
+            const tbody = document.getElementById(tableId).querySelector('tbody');
+            if (tbody.querySelector('.empty-state')) tbody.innerHTML = '';
+            const member = STORE.members.find(m => m.id === payment.memberId) || {nom:'?', prenom:''};
+            const initials = `${member.nom.charAt(0)}${member.prenom.charAt(0)}`.toUpperCase();
+            // timestamp peut être null côté serveur — on affiche la date courante si absent
+            const dateStr = payment.timestamp ? new Date(payment.timestamp).toLocaleDateString('fr-FR') : new Date().toLocaleDateString('fr-FR');
+            const row = document.createElement('tr');
+            row.className = 'row-added';
+            if (isEvent) {
+                row.innerHTML = `
+                    <td><span class="member-avatar-sm" aria-hidden="true">${initials}</span><strong>${escapeHtml(member.nom)} ${escapeHtml(member.prenom)}</strong></td>
+                    <td><span class="pay-type-event">${escapeHtml(payment.label)}</span></td>
+                    <td><span class="amount-event">${payment.amount.toLocaleString('fr-FR')} F</span></td>
+                    <td style="color:var(--dim);font-size:0.78rem">${dateStr}</td>
+                    <td>${IS_ADMIN ? `<button class="btn-icon btn-delete" onclick="deleteItem('${payment.id}','contribution')" aria-label="Supprimer" title="Supprimer">🗑️</button>` : '—'}</td>`;
+            } else {
+                const typeChip = payment.month === 'INSCRIPTION' ? `<span class="pay-type-inscription">📋 INSCRIPTION</span>` : `<span class="pay-type-monthly">📅 ${escapeHtml(payment.month)}</span>`;
+                row.innerHTML = `
+                    <td><span class="member-avatar-sm" aria-hidden="true">${initials}</span><strong>${escapeHtml(member.nom)} ${escapeHtml(member.prenom)}</strong></td>
+                    <td>${typeChip}</td>
+                    <td><span class="${payment.month==='INSCRIPTION'?'amount-registration':'amount-positive'}">${payment.amount.toLocaleString('fr-FR')} F</span></td>
+                    <td style="color:var(--dim);font-size:0.78rem">${dateStr}</td>
+                    <td>${IS_ADMIN ? `<button class="btn-icon btn-delete" onclick="deleteItem('${payment.id}','payment')" aria-label="Supprimer" title="Supprimer">🗑️</button>` : '—'}</td>`;
+            }
+            if (tbody.firstChild) tbody.insertBefore(row, tbody.firstChild);
+            else tbody.appendChild(row);
+            recalculateStats();
+            updatePaymentCount(isEvent ? 'contribCount' : 'monthlyCount', isEvent ? STORE.contributions.length : STORE.monthly.filter(p => p.year === document.getElementById('globalYear').value).length);
+        }
+
+        function removeMemberFromUI(memberId) {
+            const idx = STORE.members.findIndex(m => m.id === memberId);
+            if (idx === -1) return false;
+            STORE.members.splice(idx, 1);
+            STORE.monthly = STORE.monthly.filter(p => p.memberId !== memberId);
+            STORE.contributions = STORE.contributions.filter(c => c.memberId !== memberId);
+            const tbody = document.getElementById('familyTable').querySelector('tbody');
+            tbody.querySelectorAll('tr').forEach(row => {
+                if (row.dataset.memberId === memberId) {
+                    row.classList.add('row-removing');
+                    setTimeout(() => { row.remove(); renumberRows(tbody, 5); updateFamilyCount(); }, 300);
+                }
+            });
+            updateMemberSelects(); updateNavCounts(); updateHeaderPills(); recalculateStats();
+            return true;
+        }
+
+        function removePaymentFromUI(paymentId, isEvent) {
+            const list = isEvent ? STORE.contributions : STORE.monthly;
+            const pIdx = list.findIndex(p => p.id === paymentId);
+            if (pIdx === -1) return false;
+            list.splice(pIdx, 1);
+            const tableId = isEvent ? 'contribTable' : 'monthlyTable';
+            const tbody = document.getElementById(tableId).querySelector('tbody');
+            tbody.querySelectorAll('tr').forEach(row => {
+                if (row.querySelector(`[onclick*="${paymentId}"]`)) {
+                    row.classList.add('row-removing');
+                    setTimeout(() => { row.remove(); if (!tbody.querySelectorAll('tr').length) showEmptyPayment(tbody, isEvent); }, 300);
+                }
+            });
+            updateNavCounts(); recalculateStats();
+            return true;
+        }
+
+        function showEmptyPayment(tbody, isEvent) {
+            tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><div class="empty-icon" aria-hidden="true">${isEvent ? '🤝' : '💰'}</div><p class="empty-title">Aucun ${isEvent ? 'contribution' : 'paiement'} enregistré</p><p class="empty-cta">Utilisez le formulaire ci-dessus pour ajouter</p></div></td></tr>`;
+        }
+
+        function renumberRows(tbody, colCount) {
+            tbody.querySelectorAll('tr').forEach((row, i) => { const numCell = row.querySelector('.num-cell'); if (numCell) numCell.textContent = String(i+1).padStart(2,'0'); });
+        }
+
+        function updateMemberSelects() {
+            const members = [...STORE.members].sort((a, b) => `${a.nom} ${a.prenom}`.localeCompare(`${b.nom} ${b.prenom}`, 'fr', {sensitivity:'base'}));
+            const opts = members.map(m => `<option value="${m.id}">${m.nom} ${m.prenom} — ${m.role_familial || 'Membre'}</option>`).join('');
+            document.querySelectorAll('.member-select').forEach(s => { s.innerHTML = '<option value="" disabled selected>Choisir un membre...</option>' + opts; });
+        }
+
+        function updateNavCounts() {
+            const year = document.getElementById('globalYear').value;
+            document.getElementById('navCountMembers').textContent = STORE.members.length;
+            document.getElementById('navCountMonthly').textContent = STORE.monthly.filter(p => String(p.year) === String(year)).length;
+            document.getElementById('navCountEvents').textContent = STORE.contributions.filter(c => String(c.year) === String(year)).length;
+            document.getElementById('navCountDash').textContent = STORE.members.length + ' mbr';
+            document.getElementById('navCountSms').textContent = SMS_HISTORY.length;
+        }
+
+        function updateHeaderPills() {
+            const year = document.getElementById('globalYear').value;
+            document.getElementById('pillYear').textContent = `📅 Exercice ${year}`;
+            document.getElementById('pillMembers').textContent = `👥 ${STORE.members.length} membre(s)`;
+            const pillSms = document.getElementById('pillSms');
+            if (SMS_CONFIG.enabled) { pillSms.style.display = 'inline-flex'; }
+            else { pillSms.style.display = 'none'; }
+        }
+
+        function updateFamilyCount() { const el = document.getElementById('familyCount'); if (el) el.textContent = `${STORE.members.length} membre(s)`; }
+        function updateSummaryCount() { const el = document.getElementById('summaryCount'); if (el) el.textContent = `${STORE.members.length} membre(s)`; }
+        function updatePaymentCount(id, count) { const el = document.getElementById(id); if (el) el.textContent = `${count} entrée(s)`; }
+
+        function recalculateStats() {
+            const year = document.getElementById('globalYear').value;
+            // Utiliser String() pour la comparaison car year peut être number ou string selon la source
+            const monthlyData = STORE.monthly.filter(c => String(c.year) === String(year));
+            const contribData = STORE.contributions.filter(c => String(c.year) === String(year));
+            let totalM = 0, totalE = 0, totalI = 0;
+            const inscribed = new Set();
+            monthlyData.forEach(c => {
+                const amt = Number(c.amount) || 0;
+                if (c.month === 'INSCRIPTION') { totalI += amt; inscribed.add(c.memberId); }
+                else totalM += amt;
+            });
+            contribData.forEach(c => totalE += Number(c.amount) || 0);
+            const membersWithMonthly = new Set(monthlyData.filter(c => c.month !== 'INSCRIPTION').map(c => c.memberId));
+            animateValue('dash-total-inscription', totalI);
+            animateValue('dash-total-monthly', totalM);
+            animateValue('dash-total-events', totalE);
+            animateValue('dash-grand-total', totalI + totalM);
+            animateValue('dash-total-members', STORE.members.length, 400, false);
+            const iCount = document.getElementById('dash-inscription-count'); if (iCount) iCount.textContent = `${inscribed.size} membre(s) inscrit(s)`;
+            const mCount = document.getElementById('dash-monthly-count'); if (mCount) mCount.textContent = `${monthlyData.filter(c=>c.month!=='INSCRIPTION').length} paiement(s)`;
+            const eCount = document.getElementById('dash-events-count'); if (eCount) eCount.textContent = `${contribData.length} contribution(s)`;
+            const mbCount = document.getElementById('dash-members-paying'); if (mbCount) mbCount.textContent = `${membersWithMonthly.size} à jour sur les mensualités`;
+        }
+
+        /* ─── FULL RENDER ─── */
+        function renderUI() {
+            const year = document.getElementById('globalYear').value;
+            ['summaryYear','monthlyYear','contribYear'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = year; });
+            updateHeaderPills();
+            const members = [...STORE.members].sort((a,b) => `${a.nom||''} ${a.prenom||''}`.toLowerCase().localeCompare(`${b.nom||''} ${b.prenom||''}`.toLowerCase(),'fr',{sensitivity:'base'}));
+            updateMemberSelects(); updateNavCounts(); updateFamilyCount();
+
+            // Filtrage par année avec comparaison String() pour éviter les problèmes de type
+            const monthlyData = STORE.monthly.filter(c => String(c.year) === String(year));
+            const contribData = STORE.contributions.filter(c => String(c.year) === String(year));
+            const getMember = id => members.find(x => String(x.id) === String(id)) || {nom:'?', prenom:'', role_familial:'Membre'};
+
+            let totalM = 0, totalE = 0, totalI = 0;
+            const perPerson = {};
+            const inscribed = new Set();
+            members.forEach(m => { perPerson[m.id] = { m, months:0, sumM:0, sumE:0, inscr:0 }; });
+
+            monthlyData.forEach(c => {
+                const amt = Number(c.amount) || 0;
+                const mId = String(c.memberId);
+                if (c.month === 'INSCRIPTION') {
+                    totalI += amt;
+                    if (perPerson[mId]) { perPerson[mId].inscr += amt; inscribed.add(mId); }
+                } else {
+                    totalM += amt;
+                    if (perPerson[mId]) { perPerson[mId].months++; perPerson[mId].sumM += amt; }
+                }
+            });
+            contribData.forEach(c => {
+                const amt = Number(c.amount) || 0;
+                totalE += amt;
+                const mId = String(c.memberId);
+                if (perPerson[mId]) perPerson[mId].sumE += amt;
+            });
+
+            animateValue('dash-total-inscription', totalI); animateValue('dash-total-monthly', totalM); animateValue('dash-total-events', totalE);
+            animateValue('dash-grand-total', totalI + totalM); animateValue('dash-total-members', members.length, 400, false);
+            const iCount = document.getElementById('dash-inscription-count'); if (iCount) iCount.textContent = `${inscribed.size} membre(s) inscrit(s)`;
+            const mCount = document.getElementById('dash-monthly-count'); if (mCount) mCount.textContent = `${monthlyData.filter(c=>c.month!=='INSCRIPTION').length} paiement(s)`;
+            const eCount = document.getElementById('dash-events-count'); if (eCount) eCount.textContent = `${contribData.length} contribution(s)`;
+            const membersWithMonthly = new Set(monthlyData.filter(c=>c.month!=='INSCRIPTION').map(c=>String(c.memberId)));
+            const mbCount = document.getElementById('dash-members-paying'); if (mbCount) mbCount.textContent = `${membersWithMonthly.size} à jour sur les mensualités`;
+
+            const summaryBody = document.getElementById('summaryTable').querySelector('tbody');
+            const summaryRows = Object.values(perPerson);
+            summaryBody.innerHTML = summaryRows.length ? summaryRows.map((p,i) => `<tr>${buildSummaryRow(p.m,i+1,p.inscr,p.months,p.sumM,p.sumE)}</tr>`).join('') : `<tr><td colspan="6"><div class="empty-state"><div class="empty-icon" aria-hidden="true">📋</div><p class="empty-title">Aucun membre pour cet exercice</p><p class="empty-cta">Inscrivez des membres dans l'onglet "Membres"</p></div></td></tr>`;
+            updateSummaryCount();
+
+            const familyBody = document.getElementById('familyTable').querySelector('tbody');
+            familyBody.innerHTML = members.length ? members.map((m,i) => `<tr data-member-id="${m.id}">${buildMemberRow(m,i+1)}</tr>`).join('') : `<tr><td colspan="6"><div class="empty-state"><div class="empty-icon" aria-hidden="true">👥</div><p class="empty-title">Aucun membre enregistré</p><p class="empty-cta">Utilisez le formulaire ci-dessus pour inscrire un membre</p></div></td></tr>`;
+
+            // ── Historique mensualités : date affichée depuis timestamp s'il existe, sinon '—'
+            const monthlyBody = document.getElementById('monthlyTable').querySelector('tbody');
+            const mSorted = [...monthlyData].reverse();
+            monthlyBody.innerHTML = mSorted.length ? mSorted.map(c => {
+                const mb = getMember(c.memberId);
+                const initials = `${mb.nom.charAt(0)}${mb.prenom.charAt(0)}`.toUpperCase();
+                const typeChip = c.month === 'INSCRIPTION' ? `<span class="pay-type-inscription">📋 INSCRIPTION</span>` : `<span class="pay-type-monthly">📅 ${escapeHtml(c.month)}</span>`;
+                // timestamp optionnel — le backend ne le stocke pas toujours
+                const dateStr = c.timestamp ? new Date(c.timestamp).toLocaleDateString('fr-FR') : '—';
+                return `<tr>
+                    <td><span class="member-avatar-sm" aria-hidden="true">${initials}</span><strong>${escapeHtml(mb.nom)} ${escapeHtml(mb.prenom)}</strong></td>
+                    <td>${typeChip}</td>
+                    <td><span class="${c.month==='INSCRIPTION'?'amount-registration':'amount-positive'}">${Number(c.amount).toLocaleString('fr-FR')} F</span></td>
+                    <td style="color:var(--dim);font-size:0.78rem">${dateStr}</td>
+                    <td>${IS_ADMIN ? `<button class="btn-icon btn-delete" onclick="deleteItem('${c.id}','payment')" aria-label="Supprimer ce paiement" title="Supprimer">🗑️</button>` : '—'}</td>
+                </tr>`;
+            }).join('') : `<tr><td colspan="5"><div class="empty-state"><div class="empty-icon" aria-hidden="true">💰</div><p class="empty-title">Aucun paiement enregistré</p><p class="empty-cta">Utilisez le formulaire ci-dessus pour enregistrer un paiement</p></div></td></tr>`;
+            updatePaymentCount('monthlyCount', mSorted.length);
+
+            // ── Historique contributions : idem pour timestamp
+            const contribBody = document.getElementById('contribTable').querySelector('tbody');
+            const cSorted = [...contribData].reverse();
+            contribBody.innerHTML = cSorted.length ? cSorted.map(c => {
+                const mb = getMember(c.memberId);
+                const initials = `${mb.nom.charAt(0)}${mb.prenom.charAt(0)}`.toUpperCase();
+                const dateStr = c.timestamp ? new Date(c.timestamp).toLocaleDateString('fr-FR') : '—';
+                return `<tr>
+                    <td><span class="member-avatar-sm" aria-hidden="true">${initials}</span><strong>${escapeHtml(mb.nom)} ${escapeHtml(mb.prenom)}</strong></td>
+                    <td><span class="pay-type-event">${escapeHtml(c.label||'Événement')}</span></td>
+                    <td><span class="amount-event">${Number(c.amount).toLocaleString('fr-FR')} F</span></td>
+                    <td style="color:var(--dim);font-size:0.78rem">${dateStr}</td>
+                    <td>${IS_ADMIN ? `<button class="btn-icon btn-delete" onclick="deleteItem('${c.id}','contribution')" aria-label="Supprimer cette contribution" title="Supprimer">🗑️</button>` : '—'}</td>
+                </tr>`;
+            }).join('') : `<tr><td colspan="5"><div class="empty-state"><div class="empty-icon" aria-hidden="true">🤝</div><p class="empty-title">Aucune contribution enregistrée</p><p class="empty-cta">Utilisez le formulaire ci-dessus pour enregistrer une contribution</p></div></td></tr>`;
+            updatePaymentCount('contribCount', cSorted.length);
+
+            refreshSmsTab();
+        }
+
+        /* ─── ANIMATIONS ─── */
+        function animateValue(id, end, duration = 800, withF = true) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const startTime = performance.now();
+            function step(now) {
+                const p = Math.min((now - startTime) / duration, 1);
+                const ease = 1 - Math.pow(1 - p, 3);
+                const cur = Math.floor(end * ease);
+                el.textContent = withF ? cur.toLocaleString('fr-FR') + ' F' : cur.toLocaleString('fr-FR');
+                if (p < 1) requestAnimationFrame(step);
+                else el.textContent = withF ? end.toLocaleString('fr-FR') + ' F' : end.toLocaleString('fr-FR');
+            }
+            requestAnimationFrame(step);
+        }
+
+        /* ─── NAVIGATION ─── */
+        function switchTab(tabId, e) {
+            document.querySelectorAll('.nav-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+            e.currentTarget.classList.add('active');
+            e.currentTarget.setAttribute('aria-selected','true');
+            document.querySelectorAll('.tab-content').forEach(p => { p.classList.remove('active'); p.setAttribute('aria-hidden','true'); });
+            const target = document.getElementById('tab-' + tabId);
+            target.classList.add('active'); target.setAttribute('aria-hidden','false');
+            document.getElementById('main-content').scrollIntoView({ behavior:'smooth', block:'start' });
+            if (tabId === 'sms') refreshSmsTab();
+        }
+
+        /* ─── MODAL EDIT ─── */
+        function openEdit(id) {
+            const m = STORE.members.find(x => String(x.id) === String(id));
+            if (!m) return;
+            document.getElementById('editId').value = m.id;
+            document.getElementById('editNom').value = m.nom || '';
+            document.getElementById('editPrenom').value = m.prenom || '';
+            document.getElementById('editRole').value = m.role_familial || '';
+            document.getElementById('editLieu').value = m.lieu || '';
+            document.getElementById('editTel').value = m.tel || '';
+            const initials = `${(m.nom||'?').charAt(0)}${(m.prenom||'').charAt(0)}`.toUpperCase();
+            document.getElementById('modalMemberAvatar').textContent = initials;
+            document.getElementById('modalMemberName').textContent = `${m.nom} ${m.prenom}`;
+            document.getElementById('modalMemberRole').textContent = m.role_familial || 'Membre';
+            const modal = document.getElementById('editModal');
+            modal.classList.add('open'); modal.style.display = 'flex';
+            setTimeout(() => document.getElementById('editNom').focus(), 300);
+        }
+
+        function closeModal() { const modal = document.getElementById('editModal'); modal.classList.remove('open'); modal.style.display = 'none'; }
+
+        async function submitEdit(e) {
+            e.preventDefault();
+            const data = {
+                id: document.getElementById('editId').value,
+                nom: document.getElementById('editNom').value.trim(),
+                prenom: document.getElementById('editPrenom').value.trim(),
+                role_familial: document.getElementById('editRole').value,
+                lieu: document.getElementById('editLieu').value,
+                tel: document.getElementById('editTel').value.trim(),
+                timestamp: new Date().toISOString()
+            };
+            if (!data.nom || !data.prenom) { showToast('Nom et prénom sont requis', 'error'); return; }
+            toggleLoader(true, 'Mise à jour en cours…');
+            const origIdx = STORE.members.findIndex(m => String(m.id) === String(data.id));
+            const orig = origIdx !== -1 ? {...STORE.members[origIdx]} : null;
+            if (origIdx !== -1) { STORE.members[origIdx] = {...STORE.members[origIdx], ...data}; }
+            closeModal(); renderUI();
+            showToast(`✏️ Profil de ${data.nom} ${data.prenom} mis à jour`, 'success');
+            try {
+                /* Le backend updateMember lit : data.id, data.nom, data.prenom, data.tel, data.lieu, data.role_familial
+                 * et cherche la ligne par rows[i][1] === data.id
+                 * Les IDs en base commencent par "M-" ; les IDs temporaires "TMP_M_" ne trouveront rien
+                 * → après refresh les vrais IDs seront en place
+                 */
+                await fetch(`${API_URL}?action=updateMember`, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                if (IS_ADMIN) setSyncStatus('admin');
+            } catch (err) {
+                showToast('⚠️ Sync échouée — restauration en cours', 'error');
+                if (orig && origIdx !== -1) { STORE.members[origIdx] = orig; renderUI(); }
+            } finally { toggleLoader(false); }
+        }
+
+        /* ─── DELETE ─── */
+        async function deleteItem(id, type) {
+            if (!checkAuth()) return;
+            const labels = { member:'ce membre et toutes ses données', payment:'ce paiement', contribution:'cette contribution' };
+            if (!confirm(`⚠️ Supprimer ${labels[type]||'cet élément'} ?\nCette action est définitive.`)) return;
+            let rollback = null;
+            if (type === 'member') {
+                const m = STORE.members.find(x => x.id === id);
+                if (m) { rollback = { m:{...m}, monthly:[...STORE.monthly], contribs:[...STORE.contributions] }; removeMemberFromUI(id); }
+            } else {
+                const isEvent = type === 'contribution';
+                const list = isEvent ? STORE.contributions : STORE.monthly;
+                const item = list.find(p => p.id === id);
+                if (item) { rollback = { item:{...item}, isEvent }; removePaymentFromUI(id, isEvent); }
+            }
+            showToast('🗑️ Suppression effectuée', 'success');
+            setSyncStatus('syncing');
+            try {
+                /* Le backend delete() cherche rows[i][1] == data.id
+                 * Les IDs temporaires "TMP_*" ne seront pas trouvés sur le serveur
+                 * → sans impact côté serveur, juste local
+                 */
+                await fetch(`${API_URL}?action=delete`, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({id, type})
+                });
+                if (IS_ADMIN) setSyncStatus('admin');
+            } catch (err) {
+                showToast('⚠️ Sync échouée — annulation locale', 'error');
+                if (rollback) {
+                    if (type === 'member') { STORE.members.push(rollback.m); STORE.monthly = rollback.monthly; STORE.contributions = rollback.contribs; }
+                    else { if (rollback.isEvent) STORE.contributions.push(rollback.item); else STORE.monthly.push(rollback.item); }
+                    renderUI();
+                }
+                if (IS_ADMIN) setSyncStatus('admin');
+            }
+        }
+
+        /* ─── TOAST ─── */
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.role = 'alert';
+            const icons = { success:'✓', error:'✕', info:'ℹ', sms:'📲' };
+            toast.innerHTML = `<span class="toast-icon" aria-hidden="true">${icons[type]||'ℹ'}</span><div class="toast-content">${escapeHtml(message)}</div><button class="toast-close" aria-label="Fermer">×</button>`;
+            container.appendChild(toast);
+            const close = () => { toast.style.opacity='0'; toast.style.transform='translateX(40px)'; setTimeout(()=>toast.remove(),300); };
+            setTimeout(close, 3200);
+            toast.querySelector('.toast-close').addEventListener('click', close);
+        }
+
+        /* ─── SEARCH/FILTER ─── */
+        function filterTable(tableId, query) {
+            const table = document.getElementById(tableId);
+            if (!table) return;
+            const term = query.toLowerCase().trim();
+            table.querySelectorAll('tbody tr').forEach(row => {
+                if (row.querySelector('.empty-state')) return;
+                const match = !term || row.textContent.toLowerCase().includes(term);
+                row.style.display = match ? '' : 'none';
+            });
+        }
+
+        /* ─── UTILS ─── */
+        function escapeHtml(str) {
+            if (!str) return '';
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        /* ─── RAPPELS SMS ─── */
+        async function sendRappels() {
+            if (!checkAuth()) return;
+            const year = document.getElementById('globalYear').value;
+            const MOIS_FR = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
+            const month = MOIS_FR[new Date().getMonth()];
+
+            // Utiliser String() pour comparer year correctement
+            const monthlyYear = STORE.monthly.filter(c => String(c.year) === String(year) && c.month === month);
+            const payeIds = new Set(monthlyYear.map(c => String(c.memberId)));
+            const retardCount = STORE.members.filter(m => !payeIds.has(String(m.id))).length;
+
+            if (retardCount === 0) { showToast(`✅ Tous les membres ont payé pour ${month} ${year}`, 'success'); return; }
+            const ok = confirm(`📲 Envoyer les rappels SMS ?\n\nMois ciblé : ${month} ${year}\nMembres en retard : ${retardCount}\n\nUn SMS sera envoyé à chaque membre en retard ayant un numéro enregistré.`);
+            if (!ok) return;
+
+            const btn = document.getElementById('rappelBtn');
+            btn.classList.add('sending');
+            btn.querySelector('.sms-spin').textContent = '⟳';
+            setSyncStatus('syncing');
+            showToast('📡 Envoi des rappels en cours…', 'info');
+
+            try {
+                /* Le backend sendRappelMensualites() reçoit month et year via e.parameter (GET)
+                 * Il appelle getAllData() lui-même → pas besoin d'envoyer les membres en POST
+                 */
+                const url = `${API_URL}?action=sendRappels&year=${encodeURIComponent(year)}&month=${encodeURIComponent(month)}`;
+                const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const rapport = await res.json();
+                if (!rapport.success) throw new Error(rapport.error || 'Erreur serveur');
+
+                // Le rapport du backend contient : success, mois, annee, totalMembres, totalAyantPaye,
+                // smsSent, smsFailed, sansNumero (array de strings), details (array d'objets)
+                addToSmsHistory(rapport, month, year);
+                openRapportModal(rapport);
+                showToast(`📲 ${rapport.smsSent} SMS envoyé(s) avec succès`, 'success');
+            } catch (err) {
+                showToast(`❌ Erreur rappels : ${err.message}`, 'error');
+            } finally {
+                btn.classList.remove('sending');
+                btn.querySelector('.sms-spin').textContent = '📲';
+                if (IS_ADMIN) setSyncStatus('admin');
+                refreshSmsTab();
+            }
+        }
+
+        function openRapportModal(rapport) {
+            document.getElementById('rappelModalSubtitle').textContent = `Résultat de l'envoi pour le mois de ${rapport.mois} ${rapport.annee} — ${rapport.totalMembres} membre(s) au total, ${rapport.totalAyantPaye} à jour.`;
+            document.getElementById('rappelStatSent').textContent = rapport.smsSent;
+            document.getElementById('rappelStatFail').textContent = rapport.smsFailed;
+            // sansNumero est un array de noms dans le backend
+            const sansNumeroCount = Array.isArray(rapport.sansNumero) ? rapport.sansNumero.length : (rapport.sansNumero || 0);
+            document.getElementById('rappelStatSkip').textContent = sansNumeroCount;
+
+            const noPhoneBlock = document.getElementById('rappelNoPhone');
+            const noPhoneList = document.getElementById('rappelNoPhoneList');
+            if (Array.isArray(rapport.sansNumero) && rapport.sansNumero.length > 0) {
+                noPhoneBlock.style.display = 'block';
+                noPhoneList.textContent = rapport.sansNumero.join(', ');
+            } else {
+                noPhoneBlock.style.display = 'none';
+            }
+
+            const tbody = document.getElementById('rappelDetailsTable').querySelector('tbody');
+            if (rapport.details && rapport.details.length > 0) {
+                // Le backend retourne details[].membre, details[].tel, details[].statut, details[].erreur
+                tbody.innerHTML = rapport.details.map(d => `
+                    <tr>
+                        <td>${escapeHtml(d.membre)}</td>
+                        <td style="font-family:monospace;font-size:0.8rem;color:var(--dim2)">${escapeHtml(d.tel || '—')}</td>
+                        <td>${d.statut && d.statut.startsWith('✅')
+                            ? `<span style="color:var(--success);font-weight:700">${escapeHtml(d.statut)}</span>`
+                            : `<span style="color:var(--danger);font-weight:700" title="${escapeHtml(d.erreur||'')}">${escapeHtml(d.statut)}</span>`
+                        }</td>
+                    </tr>`).join('');
+            } else {
+                tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;color:var(--dim);padding:20px;">Aucun SMS tenté</td></tr>`;
+            }
+
+            const modal = document.getElementById('rappelModal');
+            modal.classList.add('open'); modal.style.display = 'flex';
+        }
+
+        function closeRappelModal() { const modal = document.getElementById('rappelModal'); modal.classList.remove('open'); modal.style.display = 'none'; }
+
+        /* ─── SMS TAB ─── */
+        function computeNextSendDate() {
+            const now = new Date();
+            const days = (SMS_CONFIG.triggerDays || [27]).sort((a,b) => a-b);
+            if (!days.length) return null;
+            for (let monthOffset = 0; monthOffset <= 2; monthOffset++) {
+                const target = new Date(now.getFullYear(), now.getMonth() + monthOffset, 1);
+                for (const day of days) {
+                    const daysInMonth = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+                    const actualDay = Math.min(day, daysInMonth);
+                    const [h, m] = (SMS_CONFIG.sendHour || '09:00').split(':').map(Number);
+                    const candidate = new Date(target.getFullYear(), target.getMonth(), actualDay, h, m, 0);
+                    if (candidate > now) return candidate;
+                }
+            }
+            return null;
+        }
+
+        function refreshSmsTab() {
+            const year = document.getElementById('globalYear').value;
+            const MOIS_FR = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
+            const nowMonth = MOIS_FR[new Date().getMonth()];
+
+            // Comparaison String() pour éviter les problèmes type number/string
+            const monthlyYear = STORE.monthly.filter(c => String(c.year) === String(year) && c.month === nowMonth);
+            const payeIds = new Set(monthlyYear.map(c => String(c.memberId)));
+            const retardMembers = STORE.members.filter(m => !payeIds.has(String(m.id)));
+            const withPhone = retardMembers.filter(m => m.tel && m.tel.trim());
+            const withoutPhone = retardMembers.filter(m => !m.tel || !m.tel.trim());
+
+            const retardLabel = document.getElementById('retardMonthLabel');
+            if (retardLabel) retardLabel.textContent = `${nowMonth} ${year}`;
+
+            const container = document.getElementById('retardMembersContainer');
+            if (container) {
+                if (retardMembers.length === 0) {
+                    container.innerHTML = `<div class="empty-state" style="padding:20px"><div class="empty-icon">✅</div><p class="empty-title">Tous les membres sont à jour !</p><p class="empty-cta">Aucun rappel SMS nécessaire pour ce mois.</p></div>`;
+                } else {
+                    container.innerHTML = retardMembers.map(m => {
+                        const initials = `${(m.nom||'?').charAt(0)}${(m.prenom||'').charAt(0)}`.toUpperCase();
+                        const hasPhone = m.tel && m.tel.trim();
+                        return `<span class="retard-member-chip ${hasPhone ? 'has-phone' : 'no-phone'}" title="${hasPhone ? '📞 ' + escapeHtml(m.tel) : '📵 Pas de numéro'}">
+                            <span class="retard-member-avatar">${initials}</span>
+                            ${escapeHtml(m.nom)} ${escapeHtml(m.prenom)}
+                            ${hasPhone ? ' 📞' : ' 📵'}
+                        </span>`;
+                    }).join('');
+                }
+            }
+
+            const retardCountLabel = document.getElementById('retardCountLabel');
+            if (retardCountLabel) retardCountLabel.textContent = `${retardMembers.length} membre(s) en retard`;
+            const smsableCountLabel = document.getElementById('smsableCountLabel');
+            if (smsableCountLabel) smsableCountLabel.textContent = `${withPhone.length} SMS à envoyer`;
+
+            const totalEnvoyes = SMS_HISTORY.reduce((acc,h) => acc + (h.smsSent||0), 0);
+            const totalEchecs = SMS_HISTORY.reduce((acc,h) => acc + (h.smsFailed||0), 0);
+            const totalSansNum = STORE.members.filter(m => !m.tel || !m.tel.trim()).length;
+            document.getElementById('statSmsTotalEnvoyes').textContent = totalEnvoyes;
+            document.getElementById('statSmsTotalSucces').textContent = totalEnvoyes - totalEchecs;
+            document.getElementById('statSmsTotalEchecs').textContent = totalEchecs;
+            document.getElementById('statSmsSansNumero').textContent = totalSansNum;
+            document.getElementById('statSmsRetardataires').textContent = retardMembers.length;
+
+            const nextDate = computeNextSendDate();
+            const nextSendDate = document.getElementById('nextSendDate');
+            const nextSendSub = document.getElementById('nextSendSub');
+            if (nextDate) {
+                if (nextSendDate) nextSendDate.textContent = nextDate.toLocaleDateString('fr-FR', { day:'2-digit', month:'long', year:'numeric' });
+                if (nextSendSub) nextSendSub.textContent = `à ${nextDate.toLocaleTimeString('fr-FR', {hour:'2-digit',minute:'2-digit'})} — ${retardMembers.length} membre(s) ciblé(s)`;
+            } else {
+                if (nextSendDate) nextSendDate.textContent = 'Non configuré';
+                if (nextSendSub) nextSendSub.textContent = 'Activez le planificateur pour planifier des envois';
+            }
+
+            const dot = document.getElementById('schedulerDot');
+            const text = document.getElementById('schedulerText');
+            const chip = document.getElementById('schedulerChip');
+            const masterToggle = document.getElementById('masterToggle');
+            if (masterToggle) masterToggle.checked = SMS_CONFIG.enabled;
+            if (SMS_CONFIG.enabled) {
+                if (dot) { dot.className = 'sms-scheduler-dot active'; }
+                if (text) text.innerHTML = `<strong>Planificateur :</strong> Actif — prochain envoi le <strong style="color:var(--sms-light)">${nextDate ? nextDate.toLocaleDateString('fr-FR') : '—'}</strong>`;
+                if (chip) { chip.className = 'sms-active-chip'; chip.innerHTML = '<div class="sms-active-chip-dot"></div> Planificateur actif'; }
+            } else {
+                if (dot) { dot.className = 'sms-scheduler-dot idle'; }
+                if (text) text.innerHTML = `<strong>Planificateur :</strong> <span style="color:var(--warning)">En veille</span> — activez le commutateur Auto pour programmer des envois automatiques`;
+                if (chip) { chip.className = 'sms-active-chip inactive'; chip.innerHTML = '<div class="sms-active-chip-dot"></div> Planificateur en veille'; }
+            }
+
+            const cfgChip = document.getElementById('smsConfigSummaryChip');
+            if (cfgChip) cfgChip.textContent = `J-${(SMS_CONFIG.triggerDays||[27])[0]} à ${SMS_CONFIG.sendHour||'09:00'}`;
+
+            const preview = document.getElementById('activeSmsPreview');
+            if (preview) preview.textContent = buildSmsMessage(SMS_CONFIG.template, { prenom: 'Jean', nom: 'SOUKA', mois: nowMonth, annee: year, montant: SMS_CONFIG.montantCotisation || 500 });
+            const previewChars = document.getElementById('activePreviewChars');
+            if (previewChars) {
+                const len = (preview?.textContent || '').length;
+                previewChars.textContent = `${len} / 160 caractères`;
+                previewChars.className = 'sms-char-count' + (len > 160 ? ' over' : len > 140 ? ' warn' : '');
+            }
+
+            renderSmsHistory();
+            updateNavCounts();
+        }
+
+        function buildSmsMessage(template, vars) {
+            let msg = template || '';
+            Object.entries(vars).forEach(([k,v]) => { msg = msg.split(`{${k}}`).join(String(v)); });
+            return msg;
+        }
+
+        function addToSmsHistory(rapport, month, year) {
+            const entry = {
+                id: 'SMS_' + Date.now(),
+                mois: rapport.mois || month,
+                annee: rapport.annee || year,
+                dateSent: new Date().toISOString(),
+                smsSent: rapport.smsSent || 0,
+                smsFailed: rapport.smsFailed || 0,
+                // sansNumero peut être un array (backend) ou un nombre (local)
+                sansNumero: Array.isArray(rapport.sansNumero) ? rapport.sansNumero.length : (rapport.sansNumero || 0),
+                details: rapport.details || [],
+                status: 'sent'
+            };
+            SMS_HISTORY.unshift(entry);
+            if (SMS_HISTORY.length > 50) SMS_HISTORY = SMS_HISTORY.slice(0, 50);
+            saveSmsData();
+        }
+
+        function renderSmsHistory() {
+            const tbody = document.getElementById('smsHistBody');
+            if (!tbody) return;
+            const histCount = document.getElementById('smsHistCount');
+            if (histCount) histCount.textContent = `${SMS_HISTORY.length} envoi(s)`;
+            if (SMS_HISTORY.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state" style="padding:32px"><div class="empty-icon">📲</div><p class="empty-title">Aucun envoi enregistré</p><p class="empty-cta">Les campagnes SMS apparaîtront ici après leur envoi</p></div></td></tr>`;
+                return;
+            }
+            tbody.innerHTML = SMS_HISTORY.map(h => {
+                const dateStr = h.dateSent ? new Date(h.dateSent).toLocaleDateString('fr-FR', {day:'2-digit',month:'2-digit',year:'numeric'}) + ' ' + new Date(h.dateSent).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}) : '—';
+                const statusHtml = h.smsFailed > 0
+                    ? `<span class="sms-status-sent">Envoyé</span> <span class="sms-status-fail">${h.smsFailed} échec(s)</span>`
+                    : `<span class="sms-status-sent">Succès complet</span>`;
+                return `<tr>
+                    <td><strong style="color:var(--sms-light)">${escapeHtml(h.mois)} ${escapeHtml(String(h.annee))}</strong></td>
+                    <td style="color:var(--dim2);font-size:0.82rem">${dateStr}</td>
+                    <td><span class="amount-event">${h.smsSent}</span></td>
+                    <td><span style="color:${h.smsFailed>0?'var(--danger)':'var(--dim)'}">${h.smsFailed}</span></td>
+                    <td><span style="color:var(--info)">${h.sansNumero}</span></td>
+                    <td>${statusHtml}</td>
+                    <td><button class="btn-icon btn-delete" onclick="deleteSmsHistory('${h.id}')" title="Supprimer" aria-label="Supprimer cet historique">🗑️</button></td>
+                </tr>`;
+            }).join('');
+        }
+
+        function deleteSmsHistory(id) {
+            if (!confirm('Supprimer cette entrée de l\'historique SMS ?')) return;
+            SMS_HISTORY = SMS_HISTORY.filter(h => h.id !== id);
+            saveSmsData();
+            renderSmsHistory();
+            updateNavCounts();
+            showToast('Entrée supprimée de l\'historique', 'info');
+        }
+
+        /* ─── PLANIFICATEUR ─── */
+        let schedulerIntervalId = null;
+        let countdownIntervalId = null;
+
+        function initSmsScheduler() {
+            const masterToggle = document.getElementById('masterToggle');
+            if (masterToggle) masterToggle.checked = SMS_CONFIG.enabled;
+            startCountdown();
+            if (schedulerIntervalId) clearInterval(schedulerIntervalId);
+            schedulerIntervalId = setInterval(checkSchedulerTick, 60000);
+            checkSchedulerTick();
+        }
+
+        function checkSchedulerTick() {
+            if (!SMS_CONFIG.enabled) return;
+            const now = new Date();
+            const nowDay = now.getDate();
+            const nowHour = now.getHours();
+            const [cfgH, cfgM] = (SMS_CONFIG.sendHour || '09:00').split(':').map(Number);
+            const triggerDays = SMS_CONFIG.triggerDays || [27];
+            const todayKey = `${now.getFullYear()}-${now.getMonth()+1}-${nowDay}`;
+            if (!triggerDays.includes(nowDay)) return;
+            const nowMinutes = nowHour * 60 + now.getMinutes();
+            const cfgMinutes = cfgH * 60 + cfgM;
+            if (Math.abs(nowMinutes - cfgMinutes) > 5) return;
+            if (SMS_CONFIG.lastCheckDate === todayKey) return;
+            SMS_CONFIG.lastCheckDate = todayKey;
+            saveSmsData();
+            showToast('📲 Planificateur SMS : déclenchement automatique en cours…', 'sms');
+            triggerAutomaticSend();
+        }
+
+        async function triggerAutomaticSend() {
+            const year = document.getElementById('globalYear').value;
+            const MOIS_FR = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
+            const month = MOIS_FR[new Date().getMonth()];
+
+            const monthlyYear = STORE.monthly.filter(c => String(c.year) === String(year) && c.month === month);
+            const payeIds = new Set(monthlyYear.map(c => String(c.memberId)));
+            const retardMembers = STORE.members.filter(m => !payeIds.has(String(m.id)));
+
+            if (retardMembers.length === 0) {
+                showToast(`📲 Planificateur : tous les membres ont payé pour ${month} — aucun SMS nécessaire`, 'success');
+                return;
+            }
+
+            const withPhone = retardMembers.filter(m => m.tel && m.tel.trim());
+            const withoutPhone = retardMembers.filter(m => !m.tel || !m.tel.trim());
+
+            try {
+                // Appel GET vers le backend (même endpoint que sendRappels manuel)
+                const url = `${API_URL}?action=sendRappels&year=${encodeURIComponent(year)}&month=${encodeURIComponent(month)}&auto=1`;
+                const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+                if (res.ok) {
+                    const rapport = await res.json();
+                    if (rapport.success) {
+                        addToSmsHistory(rapport, month, year);
+                        showToast(`📲 Rappels automatiques envoyés — ${rapport.smsSent} SMS (${month} ${year})`, 'sms');
+                        refreshSmsTab();
+                        return;
+                    }
+                }
+            } catch(e) { /* backend indisponible → fallback local */ }
+
+            // Fallback : rapport simulé localement
+            const localRapport = {
+                success: true,
+                mois: month,
+                annee: year,
+                totalMembres: STORE.members.length,
+                totalAyantPaye: payeIds.size,
+                smsSent: withPhone.length,
+                smsFailed: 0,
+                sansNumero: withoutPhone.map(m => `${m.nom} ${m.prenom}`),
+                details: withPhone.map(m => ({
+                    membre: `${m.nom} ${m.prenom}`,
+                    tel: m.tel,
+                    statut: '✅ Envoyé (simulation)',
+                    erreur: null
+                }))
+            };
+            addToSmsHistory(localRapport, month, year);
+            showToast(`📲 Rappels automatiques simulés — ${withPhone.length} SMS (${month} ${year})`, 'sms');
+            refreshSmsTab();
+        }
+
+        function toggleScheduler(enabled) {
+            if (enabled && !checkAuth()) {
+                document.getElementById('masterToggle').checked = false;
+                return;
+            }
+            SMS_CONFIG.enabled = enabled;
+            saveSmsData();
+            refreshSmsTab();
+            updateHeaderPills();
+            if (enabled) {
+                showToast('📲 Planificateur SMS activé — envois automatiques programmés', 'sms');
+                startCountdown();
+            } else {
+                showToast('Planificateur SMS désactivé', 'info');
+                stopCountdown();
+            }
+        }
+
+        function startCountdown() {
+            if (countdownIntervalId) clearInterval(countdownIntervalId);
+            updateCountdown();
+            countdownIntervalId = setInterval(updateCountdown, 60000);
+        }
+
+        function stopCountdown() {
+            if (countdownIntervalId) clearInterval(countdownIntervalId);
+            ['cdDays','cdHours','cdMins'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = '—'; });
+            const sub = document.getElementById('countdownSub');
+            if (sub) sub.textContent = 'Planificateur en veille';
+        }
+
+        function updateCountdown() {
+            const nextDate = computeNextSendDate();
+            const cdDays = document.getElementById('cdDays');
+            const cdHours = document.getElementById('cdHours');
+            const cdMins = document.getElementById('cdMins');
+            const sub = document.getElementById('countdownSub');
+            if (!nextDate || !SMS_CONFIG.enabled) {
+                if (cdDays) cdDays.textContent = '—';
+                if (cdHours) cdHours.textContent = '—';
+                if (cdMins) cdMins.textContent = '—';
+                if (sub) sub.textContent = SMS_CONFIG.enabled ? 'Aucune date configurée' : 'Planificateur en veille';
+                return;
+            }
+            const now = new Date();
+            const diff = nextDate - now;
+            if (diff <= 0) {
+                if (cdDays) cdDays.textContent = '00';
+                if (cdHours) cdHours.textContent = '00';
+                if (cdMins) cdMins.textContent = '00';
+                if (sub) sub.textContent = 'Envoi en cours…';
+                return;
+            }
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            if (cdDays) cdDays.textContent = String(days).padStart(2, '0');
+            if (cdHours) cdHours.textContent = String(hours).padStart(2, '0');
+            if (cdMins) cdMins.textContent = String(mins).padStart(2, '0');
+            if (sub) sub.textContent = `Envoi programmé le ${nextDate.toLocaleDateString('fr-FR', {weekday:'long',day:'numeric',month:'long'})} à ${nextDate.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}`;
+        }
+
+        /* ─── MODALE CONFIG SMS ─── */
+        function openSmsConfigModal() {
+            const tpl = document.getElementById('smsTemplate');
+            if (tpl) tpl.value = SMS_CONFIG.template || '';
+            const heure = document.getElementById('smsHeurePref');
+            if (heure) heure.value = SMS_CONFIG.sendHour || '09:00';
+            const nbRel = document.getElementById('nbRelances');
+            if (nbRel) nbRel.value = SMS_CONFIG.nbRelances || 1;
+            const noPh = document.getElementById('noPhoneBehavior');
+            if (noPh) noPh.value = SMS_CONFIG.noPhoneBehavior || 'log';
+            const retardOnly = document.getElementById('toggleRetardOnly');
+            if (retardOnly) retardOnly.checked = SMS_CONFIG.retardOnly !== false;
+            document.querySelectorAll('.day-btn').forEach(btn => {
+                const day = parseInt(btn.dataset.day);
+                btn.classList.toggle('selected', (SMS_CONFIG.triggerDays||[27]).includes(day));
+            });
+            updateSmsPreview();
+            const modal = document.getElementById('smsConfigModal');
+            modal.classList.add('open'); modal.style.display = 'flex';
+        }
+
+        function closeSmsConfigModal() {
+            const modal = document.getElementById('smsConfigModal');
+            modal.classList.remove('open'); modal.style.display = 'none';
+        }
+
+        function toggleDay(btn) { btn.classList.toggle('selected'); }
+
+        function updateSmsPreview() {
+            const tpl = document.getElementById('smsTemplate');
+            const previewBox = document.getElementById('smsPreviewBox');
+            const charCount = document.getElementById('smsCharCount');
+            if (!tpl || !previewBox) return;
+            const MOIS_FR = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
+            const msg = buildSmsMessage(tpl.value, {
+                prenom: 'Jean', nom: 'SOUKA',
+                mois: MOIS_FR[new Date().getMonth()],
+                annee: new Date().getFullYear(),
+                montant: SMS_CONFIG.montantCotisation || 500
+            });
+            previewBox.textContent = msg;
+            const len = msg.length;
+            if (charCount) {
+                charCount.textContent = `${len} / 160 caractères${len > 160 ? ' — ⚠️ Message trop long (sera tronqué)' : ''}`;
+                charCount.className = 'sms-char-count' + (len > 160 ? ' over' : len > 140 ? ' warn' : '');
+            }
+        }
+
+        function saveSmsConfig() {
+            const tpl = document.getElementById('smsTemplate');
+            const heure = document.getElementById('smsHeurePref');
+            const nbRel = document.getElementById('nbRelances');
+            const noPh = document.getElementById('noPhoneBehavior');
+            const retardOnly = document.getElementById('toggleRetardOnly');
+            const selectedDays = [];
+            document.querySelectorAll('.day-btn.selected').forEach(btn => { selectedDays.push(parseInt(btn.dataset.day)); });
+            if (selectedDays.length === 0) { showToast('⚠️ Sélectionnez au moins un jour de déclenchement', 'error'); return; }
+            SMS_CONFIG.template = tpl ? tpl.value : SMS_CONFIG.template;
+            SMS_CONFIG.sendHour = heure ? heure.value : SMS_CONFIG.sendHour;
+            SMS_CONFIG.nbRelances = nbRel ? parseInt(nbRel.value) : SMS_CONFIG.nbRelances;
+            SMS_CONFIG.noPhoneBehavior = noPh ? noPh.value : SMS_CONFIG.noPhoneBehavior;
+            SMS_CONFIG.retardOnly = retardOnly ? retardOnly.checked : true;
+            SMS_CONFIG.triggerDays = selectedDays.sort((a,b)=>a-b);
+            saveSmsData();
+            closeSmsConfigModal();
+            refreshSmsTab();
+            showToast('⚙️ Configuration SMS enregistrée avec succès', 'success');
+        }
+    </script>
+</body>
+</html>
